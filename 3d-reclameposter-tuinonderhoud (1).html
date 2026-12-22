@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b6b2e">
+<title>Allian — 3D Tuinonderhoud Poster | Maaien, Schoffelen, Tjappen &amp; Harken</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CH9XQHLYCZ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CH9XQHLYCZ');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;0,900;1,800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --green:#0b9b45;
+  --green-dark:#065f2c;
+  --lime:#9be15d;
+  --yellow:#ffe14d;
+  --cream:#faf7ef;
+  --ink:#132a1d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+#bg3d{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(155,225,93,.28),transparent 28%),
+    radial-gradient(circle at 88% 12%,rgba(255,225,77,.25),transparent 25%),
+    radial-gradient(circle at 80% 88%,rgba(11,155,69,.16),transparent 32%),
+    linear-gradient(145deg,#fffdf5,#eef8e8 55%,#fff7d6);
+}
+#poster-wrap{position:relative;z-index:1;max-width:860px;margin:22px auto 60px;padding:0 14px}
+.poster{
+  position:relative;
+  overflow:hidden;
+  border-radius:30px;
+  background:linear-gradient(160deg,#0a7a39 0%,#0e9a4a 30%,#c9f29a 62%,#fffbe6 85%,#fff 100%);
+  box-shadow:0 30px 70px rgba(6,80,40,.35),0 6px 18px rgba(0,0,0,.18);
+  border:8px solid #fff;
+}
+.poster-top{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:9px;
+  z-index:5;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,#0b6b2e 14px 28px);
+}
+.brand-row{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:24px 28px 4px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:58px;height:58px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 35% 30%,#43d878,var(--green-dark));
+  display:flex;align-items:center;justify-content:center;
+  color:var(--yellow);font-size:1.7rem;
+  border:3px solid rgba(255,255,255,.9);
+  box-shadow:0 8px 20px rgba(0,80,30,.5),inset 0 -4px 8px rgba(0,0,0,.25);
+}
+.brand h1{
+  font-family:'Fraunces',serif;
+  font-weight:900;
+  font-size:clamp(1.6rem,4.5vw,2.5rem);
+  color:#fff;line-height:1;
+  text-shadow:0 3px 0 rgba(0,60,20,.35);
+}
+.brand .sub{font-weight:800;letter-spacing:.26em;font-size:.68rem;color:var(--yellow);text-transform:uppercase}
+.est{
+  background:var(--yellow);color:#0b3d1f;font-weight:800;font-size:.95rem;
+  text-align:center;padding:10px 14px;border-radius:14px;border:3px solid #fff;
+  transform:rotate(4deg);box-shadow:0 8px 18px rgba(0,0,0,.25);line-height:1.1;
+}
+.est small{display:block;font-size:.52rem;letter-spacing:.12em;margin-top:2px}
+.headline{position:relative;z-index:4;text-align:center;padding:18px 16px 0}
+.headline .kicker{
+  display:inline-block;background:rgba(255,255,255,.9);color:var(--green-dark);
+  font-weight:800;letter-spacing:.18em;font-size:.72rem;padding:7px 16px;
+  border-radius:999px;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.headline h2{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(2.4rem,8vw,4.6rem);line-height:.95;color:#fff;
+  text-transform:uppercase;margin-top:14px;transform:rotate(-1.5deg);
+  text-shadow:0 5px 0 rgba(0,70,25,.4),0 14px 34px rgba(0,50,20,.4);
+}
+.headline h2 .hl{
+  display:inline-block;
+  background:linear-gradient(90deg,#fff7c2,#ffd93d 50%,#ffc107);
+  color:#0a5c2a;padding:2px 20px 6px;border-radius:18px;
+  transform:rotate(1.5deg);box-shadow:0 8px 0 rgba(0,60,20,.3);margin:6px 0;
+}
+.headline .sub{
+  font-weight:700;color:#0a5c2a;font-size:clamp(1rem,2.9vw,1.3rem);
+  margin-top:16px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);
+  padding:8px 10px;border-radius:12px;
+}
+#sceneWrap{
+  position:relative;width:94%;max-width:660px;margin:6px auto 0;
+  height:clamp(340px,72vw,470px);border-radius:24px;overflow:hidden;
+  background:linear-gradient(#b9e6ff 0%,#e3f6ff 55%,#bfeccd 100%);
+  border:5px solid #fff;
+  box-shadow:0 18px 40px rgba(0,70,25,.35),inset 0 0 0 1px rgba(0,0,0,.04);
+  touch-action:pan-y;
+}
+#sceneWrap canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
+#sceneWrap canvas:active{cursor:grabbing}
+.scene-hint{
+  position:absolute;top:10px;left:10px;max-width:56%;
+  background:rgba(8,60,28,.82);color:#dff5e3;font-size:.69rem;font-weight:700;
+  padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px);
+  letter-spacing:.04em;pointer-events:none;line-height:1.3;
+}
+.scene-status{
+  position:absolute;top:10px;right:10px;max-width:40%;
+  background:rgba(255,224,77,.96);color:#0a4a24;font-size:.72rem;font-weight:800;
+  padding:6px 12px;border-radius:999px;pointer-events:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+.scene-btns{
+  position:absolute;bottom:12px;left:0;right:0;
+  display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:0 10px;
+}
+.scene-btns button{
+  border:none;background:#0a6b34;color:#fff;font-family:'Outfit',sans-serif;
+  font-weight:800;font-size:.78rem;padding:11px 16px;border-radius:999px;cursor:pointer;
+  box-shadow:0 5px 0 #063f1f,0 10px 20px rgba(0,0,0,.3);
+  transition:transform .12s,box-shadow .12s,background .2s,color .2s;
+}
+.scene-btns button:hover{filter:brightness(1.08)}
+.scene-btns button.active{
+  background:#ffd93d;color:#0a4a24;
+  box-shadow:0 5px 0 #9a6e00,0 10px 20px rgba(0,0,0,.28);
+}
+.scene-btns button:active{transform:translateY(3px);box-shadow:0 2px 0 #063f1f,0 5px 10px rgba(0,0,0,.25)}
+.scene-btns .sun-btn{background:#e8a900;box-shadow:0 5px 0 #9a6e00,0 10px 20px rgba(0,0,0,.3)}
+.scene-btns button:focus-visible,.cta:focus-visible,.phone-card:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.services{position:relative;z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:24px 26px 6px}
+.service{
+  background:linear-gradient(170deg,#fffdf4,#f0ffe9);border:3px solid #fff;
+  border-radius:20px;padding:18px 8px 14px;text-align:center;
+  box-shadow:0 10px 24px rgba(6,80,40,.18);transition:transform .18s;
+}
+.service:hover{transform:translateY(-5px) rotate(-1deg)}
+.ico{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:56px;height:56px;border-radius:50%;font-size:1.45rem;color:#fff;
+  margin-bottom:10px;box-shadow:0 6px 14px rgba(6,80,40,.3);
+}
+.ico-1{background:linear-gradient(135deg,#ff6b35,#c92a2a)}
+.ico-2{background:linear-gradient(135deg,#c99a4b,#8a5a28)}
+.ico-3{background:linear-gradient(135deg,#6b8cff,#3548b8)}
+.ico-4{background:linear-gradient(135deg,#ffd23f,#e8a900);color:#4a2e00}
+.service h3{font-family:'Fraunces',serif;font-size:1.02rem;color:#0a4a24;letter-spacing:.08em;text-transform:uppercase}
+.service p{font-size:.78rem;font-weight:600;color:#4a6455;margin-top:5px;line-height:1.35}
+.sub-card{
+  position:relative;z-index:4;display:flex;gap:14px;align-items:center;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(6px);
+  margin:16px 26px;padding:16px 18px;border-radius:20px;
+  border:2px dashed var(--green);box-shadow:0 10px 24px rgba(6,80,40,.15);
+}
+.sub-card .bubble{
+  flex-shrink:0;width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#25b862,#0a6b34);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  font-size:1.4rem;box-shadow:0 6px 12px rgba(6,80,40,.35);
+}
+.sub-card h3{color:#0a5c2a;font-size:1.05rem;font-weight:800}
+.sub-card p{font-size:.9rem;font-weight:600;color:#3a5a48;margin-top:2px}
+.sub-card b{color:#c2185b}
+.phone-card{
+  position:relative;z-index:4;display:flex;align-items:center;gap:16px;
+  width:fit-content;margin:6px auto 0;
+  background:linear-gradient(160deg,#0a5c2a,#089b4a);color:#fff;
+  padding:16px 30px 16px 20px;border-radius:999px;transform:rotate(-2deg);
+  border:4px solid #fff;box-shadow:0 14px 0 #063f1f,0 22px 36px rgba(0,0,0,.3);
+  text-decoration:none;transition:transform .15s;
+}
+.phone-card:hover{transform:rotate(-2deg) scale(1.04)}
+.phone-card .ring{
+  width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle,#ffe14d 30%,#ff9f1a 70%);
+  display:flex;align-items:center;justify-content:center;color:#0a4a24;
+  font-size:1.5rem;flex-shrink:0;animation:ring 1.8s ease-in-out infinite;
+}
+@keyframes ring{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg) scale(1.06)}}
+.phone-card small{display:block;font-weight:800;letter-spacing:.16em;font-size:.68rem;color:#dff5e3;text-transform:uppercase}
+.phone-card strong{
+  display:block;font-family:'Fraunces',serif;font-size:clamp(1.5rem,5.5vw,2rem);
+  letter-spacing:.03em;line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.25);
+  white-space:nowrap;
+}
+.cta-row{position:relative;z-index:4;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:24px 16px 8px}
+.cta{padding:14px 24px;font-size:1rem;text-decoration:none;border:3px solid #0a5c2a;cursor:pointer;font-family:'Outfit',sans-serif}
+.wapp{
+  background:#25d366;color:#fff;border-radius:999px;font-weight:800;
+  box-shadow:0 8px 0 #128c46,0 14px 24px rgba(0,0,0,.25);transition:transform .14s;
+}
+.wapp:active{transform:translateY(4px);box-shadow:0 4px 0 #128c46}
+.cta.ghost{
+  background:#fff;color:#0a5c2a;border-radius:999px;font-weight:800;
+  box-shadow:0 8px 0 #b9c9b9;transition:transform .14s;
+}
+.cta.ghost:active{transform:translateY(4px);box-shadow:0 4px 0 #b9c9b9}
+.tel-link{background:#fff;border-radius:999px;padding:10px 20px;display:inline-flex;gap:14px;align-items:center}
+.tel-link i{width:54px;height:54px;margin:-4px 0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.tel-link span small{display:block;font-size:.6rem;color:#0a7a39;letter-spacing:.14em;text-transform:uppercase}
+.tel-link span strong{display:block;color:#0a4a24;text-shadow:none;white-space:nowrap}
+.tel-link:hover strong{color:#c2185b}
+.tagline{
+  text-align:center;font-weight:800;font-size:.85rem;color:#3a5a48;
+  margin:18px 0 22px;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:4;
+}
+.grass-edge{
+  position:relative;z-index:3;height:170px;
+  background:#0c7c3f url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 170'%3E%3Cpath d='M0 62 Q70 30 140 62 T280 62 T420 62 T560 62 T700 62 T840 62 T980 62 V175 H0 Z' fill='%23097a3c'/%3E%3Cpath d='M0 92 Q100 62 200 92 T400 92 T600 92 T800 92 T1000 92 V175 H0 Z' fill='%230b5f2f'/%3E%3Cg fill='%2313a856'%3E%3Cpath d='M120 70l4-22 4 22zM240 66l5-26 5 26zM420 72l4-20 4 20zM560 66l5-26 5 26zM700 72l4-22 4 22zM820 66l5-24 5 24z'/%3E%3C/g%3E%3Cg fill='%23ffe14d'%3E%3Ccircle cx='200' cy='130' r='8'/%3E%3Ccircle cx='480' cy='140' r='7'/%3E%3Ccircle cx='740' cy='130' r='8'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='200' cy='130' r='3'/%3E%3Ccircle cx='480' cy='140' r='2.5'/%3E%3Ccircle cx='740' cy='130' r='3'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% 100% no-repeat;
+  border-radius:0 0 30px 30px;margin-top:-2px;
+}
+.grass-edge .stripe{position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--yellow);border-radius:0 0 22px 22px}
+#toast{
+  position:fixed;left:50%;transform:translate(-50%,180px);bottom:20px;z-index:99;
+  background:#0a4a24;color:#efe4c8;padding:12px 20px;border-radius:999px;
+  font-weight:800;font-size:.82rem;box-shadow:0 6px 0 #6d5320,0 12px 26px rgba(0,0,0,.4);
+  transition:transform .35s cubic-bezier(.2,1.4,.4,1);white-space:nowrap;
+  max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis;
+}
+#toast.show{transform:translate(-50%,0)}
+@media (max-width:720px){
+  .services{grid-template-columns:repeat(2,1fr);gap:10px;padding:18px 18px 4px}
+  .sub-card{margin:14px 18px}
+  .scene-btns{gap:7px}
+  .scene-btns button{font-size:.7rem;padding:10px 12px}
+}
+@media (max-width:480px){
+  #poster-wrap{margin-top:12px;padding:0 8px}
+  .poster{border-width:5px;border-radius:24px}
+  .brand-row{padding:18px 18px 0}
+  .est{display:none}
+  .brand .sub{letter-spacing:.16em;font-size:.58rem}
+  .logo{width:50px;height:50px}
+  .scene-hint{font-size:.58rem;max-width:55%}
+  .scene-status{font-size:.62rem;max-width:41%}
+  .scene-btns button{font-size:.66rem;padding:9px 10px}
+  .phone-card{padding:14px 20px 14px 14px;gap:12px}
+  .phone-card .ring{width:48px;height:48px}
+  .grass-edge{height:120px}
+  .cta-row .wapp{width:100%;text-align:center}
+  .tel-link{width:100%;justify-content:center}
+  .tagline{font-size:.72rem;line-height:1.5}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .phone-card,.phone-card .ring,.grass-edge,.service,.scene-btns button{transition:none;animation:none!important}
+}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="bg3d" aria-hidden="true"></div>
+
+<div id="poster-wrap">
+  <div class="poster" id="poster">
+    <div class="poster-top"></div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="logo"><i class="fa-solid fa-seedling"></i></div>
+        <div>
+          <h1>ALLIAN</h1>
+          <div class="sub">Tuintechniek • Sinds 2008</div>
+        </div>
+      </div>
+      <div class="est">VASTE TARIEVEN<small>GEEN FLEX-WERK</small></div>
+    </div>
+
+    <div class="headline">
+      <span class="kicker"><i class="fa-solid fa-leaf"></i> Tuinonderhoud &amp; Hovenierswerk</span>
+      <h2>Maaien • Schoffelen<br><span class="hl">TJAPPEN &amp; HARKEN</span></h2>
+      <div class="sub">Alles in de tuin weer strak, netjes en onkruidvrij</div>
+    </div>
+
+    <div id="sceneWrap">
+      <canvas id="scene3d" aria-label="Interactieve 3D-tuin van Allian"></canvas>
+      <div class="scene-hint"><i class="fa-solid fa-rotate"></i> Sleep om te draaien • kies een tool en klik in de tuin</div>
+      <div class="scene-status" id="sceneStatus" aria-live="polite">Gras: 0% — nog niet gemaaid…</div>
+      <div class="scene-btns" id="sceneBtns">
+        <button type="button" data-tool="maaien" aria-pressed="false"><i class="fa-solid fa-tractor"></i> Maaien</button>
+        <button type="button" data-tool="schoffelen" aria-pressed="false"><i class="fa-solid fa-hand-sparkles"></i> Schoffelen</button>
+        <button type="button" data-tool="tjappen" aria-pressed="false"><i class="fa-solid fa-bullseye"></i> Tjappen</button>
+        <button type="button" data-tool="harken" aria-pressed="false"><i class="fa-solid fa-broom"></i> Harken</button>
+        <button type="button" data-tool="reset" class="sun-btn" aria-pressed="false"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+      </div>
+    </div>
+
+    <div class="services">
+      <div class="service"><div class="ico ico-1"><i class="fa-solid fa-tractor"></i></div><h3>Maaien</h3><p>Gazon gemaaid &amp; netjes afgestreken</p></div>
+      <div class="service"><div class="ico ico-2"><i class="fa-solid fa-hand-sparkles"></i></div><h3>Schoffelen</h3><p>Schoonmaken rond paden &amp; borders</p></div>
+      <div class="service"><div class="ico ico-3"><i class="fa-solid fa-crosshairs"></i></div><h3>Tjappen</h3><p>Onkruid met de wortel eruit getjapt</p></div>
+      <div class="service"><div class="ico ico-4"><i class="fa-solid fa-broom"></i></div><h3>Harken</h3><p>Bladeren &amp; snoeiafval netjes geharkt</p></div>
+    </div>
+
+    <div class="sub-card">
+      <div class="bubble"><i class="fa-brands fa-whatsapp"></i></div>
+      <div>
+        <h3>Neem een <b>abonnement!</b></h3>
+        <p>Voor vaste, regelmatige tuinrondjes en een blijvend strak resultaat. <b>Voor meer info: even een appje sturen.</b></p>
+      </div>
+    </div>
+
+    <a class="phone-card" id="phoneCard" href="tel:+5978773855" aria-label="Bel Allian: +597 877-3855">
+      <span class="ring"><i class="fa-solid fa-phone"></i></span>
+      <span>
+        <small>Bel Allian — direct contact</small>
+        <strong>+597&nbsp;877-3855</strong>
+      </span>
+    </a>
+
+    <div class="cta-row">
+      <a class="cta wapp" id="waBtn" href="https://wa.me/5978773855?text=Hallo%20Allian%21%20Ik%20wil%20graag%20meer%20info%20over%20tuinonderhoud%20of%20een%20abonnement." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> App ons direct</a>
+      <a class="cta ghost tel-link" id="telLinkMini" href="tel:+5978773855" aria-label="Bel Allian: +597 877-3855">
+        <i class="fa-solid fa-phone"></i>
+        <span><small>Of bel gelijk</small><strong>+597 877-3855</strong></span>
+      </a>
+    </div>
+
+    <div class="tagline">Geen modder, geen gedoe — gewoon een verzorgde tuin ✓</div>
+    <div class="grass-edge"><div class="stripe"></div></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite">✨ Tuin bijgewerkt door Allian!</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('scene3d');
+const wrap = document.getElementById('sceneWrap');
+const statusEl = document.getElementById('sceneStatus');
+const toastEl = document.getElementById('toast');
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: true,
+  powerPreference: 'high-performance'
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xdff4ff, 15, 30);
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+camera.position.set(7.2, 6.1, 8.2);
+
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.35, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.065;
+controls.enablePan = false;
+controls.minDistance = 5.5;
+controls.maxDistance = 14;
+controls.minPolarAngle = 0.35;
+controls.maxPolarAngle = 1.42;
+controls.autoRotate = !reduced;
+controls.autoRotateSpeed = 0.55;
+controls.update();
+controls.saveState();
+
+scene.add(new THREE.HemisphereLight(0xd8efff, 0x386b3d, 1.55));
+
+const sun = new THREE.DirectionalLight(0xfff1c7, 2.65);
+sun.position.set(-4.5, 8.5, 5.5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.left = -6;
+sun.shadow.camera.right = 6;
+sun.shadow.camera.top = 6;
+sun.shadow.camera.bottom = -6;
+sun.shadow.camera.near = 0.5;
+sun.shadow.camera.far = 25;
+sun.shadow.bias = -0.00045;
+sun.shadow.normalBias = 0.025;
+scene.add(sun);
+
+const fill = new THREE.DirectionalLight(0xa9d8ff, 0.55);
+fill.position.set(5, 3, -5);
+scene.add(fill);
+
+let seed = 92821;
+function rnd(){
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+
+function standard(color, roughness = 0.85, metalness = 0){
+  return new THREE.MeshStandardMaterial({ color, roughness, metalness });
+}
+
+function addBox(parent, w, h, d, x, y, z, material){
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  mesh.position.set(x, y, z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function cylinderBetween(parent, a, b, radius, material, segments = 8){
+  const direction = new THREE.Vector3().subVectors(b, a);
+  const length = direction.length();
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, length, segments),
+    material
+  );
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    direction.normalize()
+  );
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+// Grastextuur
+const grassCanvas = document.createElement('canvas');
+grassCanvas.width = grassCanvas.height = 256;
+const gctx = grassCanvas.getContext('2d');
+gctx.fillStyle = '#3d9148';
+gctx.fillRect(0, 0, 256, 256);
+for(let i = 0; i < 900; i++){
+  const x = rnd() * 256;
+  const y = rnd() * 256;
+  const light = rnd() > 0.5;
+  gctx.strokeStyle = light ? 'rgba(118,176,74,.42)' : 'rgba(20,105,48,.38)';
+  gctx.lineWidth = 1 + rnd() * 1.5;
+  gctx.beginPath();
+  gctx.moveTo(x, y);
+  gctx.lineTo(x + (rnd() - 0.5) * 5, y - 3 - rnd() * 7);
+  gctx.stroke();
+}
+const grassTexture = new THREE.CanvasTexture(grassCanvas);
+grassTexture.colorSpace = THREE.SRGBColorSpace;
+grassTexture.wrapS = grassTexture.wrapT = THREE.RepeatWrapping;
+grassTexture.repeat.set(3, 3);
+grassTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+const soilMat = standard(0x5c3a22, 1);
+const pathMat = standard(0xd9b87c, 0.95);
+const pathEdgeMat = standard(0x9b7748, 0.95);
+const bedMat = standard(0x62402a, 1);
+const woodMat = standard(0x8a6a44, 0.9);
+const metalMat = standard(0x52616b, 0.42, 0.35);
+
+addBox(scene, 8.2, 0.28, 8.2, 0, -0.16, 0, soilMat);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(8, 8),
+  new THREE.MeshStandardMaterial({ map: grassTexture, roughness: 1, metalness: 0 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Paden en borders
+addBox(scene, 1.14, 0.08, 8, 2.05, 0.04, 0, pathMat);
+addBox(scene, 5.55, 0.08, 1.02, -1.225, 0.04, 1.75, pathMat);
+addBox(scene, 1.1, 0.09, 5.05, -3.35, 0.045, -1.275, bedMat);
+addBox(scene, 4.35, 0.09, 0.98, -0.775, 0.045, -3.31, bedMat);
+
+addBox(scene, 0.07, 0.1, 8, 1.46, 0.05, 0, pathEdgeMat);
+addBox(scene, 0.07, 0.1, 8, 2.64, 0.05, 0, pathEdgeMat);
+addBox(scene, 5.5, 0.1, 0.07, -1.25, 0.05, 1.22, pathEdgeMat);
+addBox(scene, 5.5, 0.1, 0.07, -1.25, 0.05, 2.28, pathEdgeMat);
+
+for(let z = -3.55; z <= 1.0; z += 0.52){
+  addBox(scene, 0.18, 0.13, 0.34, -2.75, 0.065, z, pathEdgeMat);
+}
+
+function isLawn(x, z){
+  if(Math.abs(x) > 3.84 || Math.abs(z) > 3.84) return false;
+  if(x > 1.43 && x < 2.67) return false;
+  if(z > 1.22 && z < 2.28 && x < 1.55) return false;
+  if(x > -3.96 && x < -2.72 && z > -3.86 && z < 1.25) return false;
+  if(z > -3.86 && z < -2.8 && x > -2.96 && x < 1.45) return false;
+  return true;
+}
+
+// Geïnstantieerd gras
+const bladeData = [];
+let attempts = 0;
+while(bladeData.length < 1450 && attempts < 16000){
+  attempts++;
+  const x = (rnd() - 0.5) * 7.68;
+  const z = (rnd() - 0.5) * 7.68;
+  if(!isLawn(x, z)) continue;
+  const color = new THREE.Color().setHSL(
+    0.28 + rnd() * 0.055,
+    0.52 + rnd() * 0.22,
+    0.27 + rnd() * 0.12
+  );
+  bladeData.push({
+    x, z,
+    h: 0.65 + rnd() * 0.85,
+    sx: 0.75 + rnd() * 0.55,
+    sz: 0.75 + rnd() * 0.55,
+    rot: rnd() * Math.PI * 2,
+    growth: 1,
+    cut: false,
+    color,
+    cutColor: new THREE.Color().setHSL(0.23 + rnd() * 0.04, 0.55, 0.39 + rnd() * 0.08)
+  });
+}
+
+const bladeGeo = new THREE.ConeGeometry(0.03, 0.24, 3);
+bladeGeo.translate(0, 0.12, 0);
+const grass = new THREE.InstancedMesh(
+  bladeGeo,
+  new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 1,
+    side: THREE.DoubleSide
+  }),
+  bladeData.length
+);
+grass.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+grass.receiveShadow = true;
+grass.frustumCulled = false;
+scene.add(grass);
+
+const grassDummy = new THREE.Object3D();
+function writeBlade(index){
+  const b = bladeData[index];
+  grassDummy.position.set(b.x, 0.025, b.z);
+  grassDummy.rotation.set(0, b.rot, 0);
+  grassDummy.scale.set(b.sx, b.h * b.growth, b.sz);
+  grassDummy.updateMatrix();
+  grass.setMatrixAt(index, grassDummy.matrix);
+}
+
+bladeData.forEach((b, i) => {
+  writeBlade(i);
+  grass.setColorAt(i, b.color);
+});
+grass.instanceMatrix.needsUpdate = true;
+grass.instanceColor.needsUpdate = true;
+
+let grassDirty = false;
+let mowedCount = 0;
+
+function cutGrassAt(point, radius = 0.7, all = false){
+  let changed = 0;
+  const r2 = radius * radius;
+  for(let i = 0; i < bladeData.length; i++){
+    const b = bladeData[i];
+    if(b.cut) continue;
+    if(!all){
+      const dx = b.x - point.x;
+      const dz = b.z - point.z;
+      if(dx * dx + dz * dz > r2) continue;
+    }
+    b.cut = true;
+    mowedCount++;
+    changed++;
+    grass.setColorAt(i, b.cutColor);
+  }
+  if(changed){
+    grassDirty = true;
+    grass.instanceColor.needsUpdate = true;
+    updateStatus();
+  }
+  return changed;
+}
+
+function updateGrass(dt){
+  if(!grassDirty) return;
+  const k = reduced ? 1 : 1 - Math.exp(-dt * 9);
+  let active = false;
+
+  for(let i = 0; i < bladeData.length; i++){
+    const b = bladeData[i];
+    const target = b.cut ? 0.17 : 1;
+    const diff = target - b.growth;
+    if(Math.abs(diff) > 0.002){
+      b.growth += diff * k;
+      if(Math.abs(target - b.growth) <= 0.002) b.growth = target;
+      writeBlade(i);
+      active = active || b.growth !== target;
+    }else if(b.growth !== target){
+      b.growth = target;
+      writeBlade(i);
+    }
+  }
+
+  grass.instanceMatrix.needsUpdate = true;
+  grassDirty = active;
+}
+
+// Onkruid
+const weeds = [];
+const weedPickables = [];
+const weedGeo = new THREE.ConeGeometry(0.07, 0.32, 5);
+weedGeo.translate(0, 0.16, 0);
+const weedMats = [standard(0x587c2c, 1), standard(0x7f8d32, 1), standard(0x9a8734, 1)];
+
+function addWeed(x, z, surface = false){
+  const group = new THREE.Group();
+  const inBed = (x < -2.72 && z < 1.25) || (z < -2.8 && x < 1.45);
+  const baseY = surface ? 0.09 : (inBed ? 0.1 : 0.025);
+  group.position.set(x, baseY, z);
+  group.rotation.y = rnd() * Math.PI * 2;
+
+  for(let j = 0; j < 4; j++){
+    const mesh = new THREE.Mesh(weedGeo, weedMats[(j + weeds.length) % weedMats.length]);
+    const angle = j * Math.PI * 0.5 + rnd() * 0.5;
+    mesh.position.set(Math.cos(angle) * 0.055, 0, Math.sin(angle) * 0.055);
+    mesh.rotation.z = (rnd() - 0.5) * 0.75;
+    mesh.rotation.y = rnd() * Math.PI;
+    mesh.scale.setScalar(0.75 + rnd() * 0.55);
+    mesh.castShadow = true;
+    mesh.userData.weedRoot = group;
+    group.add(mesh);
+    weedPickables.push(mesh);
+  }
+
+  group.userData = {
+    alive: true,
+    surface,
+    popping: false,
+    popT: 0,
+    baseY,
+    baseRotY: group.rotation.y,
+    phase: rnd() * Math.PI * 2
+  };
+  scene.add(group);
+  weeds.push(group);
+}
+
+[
+  [1.34,-2.9,true],[1.35,-1.25,true],[1.36,0.35,true],[1.34,2.85,true],
+  [2.76,-2.1,true],[2.77,0.65,true],[2.75,2.8,true],
+  [-2.15,1.12,true],[-0.65,1.12,true],[0.65,1.12,true],
+  [-2.25,2.38,true],[0.3,2.38,true],
+  [-3.35,-2.85,false],[-3.34,-1.55,false],[-3.38,-0.2,false],[-3.3,0.75,false],
+  [-2.1,-3.32,false],[-0.9,-3.35,false],[0.35,-3.3,false],
+  [-1.85,-1.75,false],[-0.35,-0.55,false],[0.55,0.15,false],
+  [-1.1,2.85,false],[0.55,3.25,false]
+].forEach(p => addWeed(p[0], p[1], p[2]));
+
+const surfaceTotal = weeds.filter(w => w.userData.surface).length;
+
+// Bladeren
+const leaves = [];
+const leafGeo = new THREE.PlaneGeometry(0.18, 0.1);
+const leafMats = [
+  new THREE.MeshStandardMaterial({ color: 0xe86a1c, roughness: 0.9, side: THREE.DoubleSide }),
+  new THREE.MeshStandardMaterial({ color: 0xd3b413, roughness: 0.9, side: THREE.DoubleSide }),
+  new THREE.MeshStandardMaterial({ color: 0xa94b24, roughness: 0.9, side: THREE.DoubleSide })
+];
+const pilePosition = new THREE.Vector3(-2.15, 0.11, 3.15);
+let leafAttempts = 0;
+
+while(leaves.length < 34 && leafAttempts < 1000){
+  leafAttempts++;
+  const x = (rnd() - 0.5) * 7.1;
+  const z = (rnd() - 0.5) * 7.1;
+  if(!isLawn(x, z)) continue;
+  const leaf = new THREE.Mesh(leafGeo, leafMats[leaves.length % leafMats.length]);
+  leaf.position.set(x, 0.065 + rnd() * 0.015, z);
+  leaf.rotation.set(-Math.PI / 2, 0, rnd() * Math.PI * 2);
+  leaf.receiveShadow = true;
+  leaf.userData = {
+    home: leaf.position.clone(),
+    homeRot: leaf.rotation.clone(),
+    collected: false,
+    gathering: false,
+    offset: new THREE.Vector3((rnd() - 0.5) * 0.38, rnd() * 0.13, (rnd() - 0.5) * 0.38),
+    spin: (rnd() - 0.5) * 5
+  };
+  scene.add(leaf);
+  leaves.push(leaf);
+}
+
+// Struiken, bomen en bloemen
+const bushGeo = new THREE.IcosahedronGeometry(1, 1);
+const bushMats = [standard(0x1f8b45, 0.95), standard(0x27984a, 0.95), standard(0x17733b, 0.95)];
+
+function bush(x, z, size, materialIndex = 0){
+  const mesh = new THREE.Mesh(bushGeo, bushMats[materialIndex % bushMats.length]);
+  mesh.position.set(x, size * 0.62, z);
+  mesh.scale.set(size, size * 0.85, size);
+  mesh.rotation.y = rnd() * Math.PI;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
+}
+
+[
+  [-3.75,-3.5,.55],[-3.8,-1.8,.45],[-3.8,2.7,.5],[-3.6,3.65,.65],
+  [-1.8,3.75,.45],[0.2,3.75,.55],[3.55,3.55,.6],[3.75,1,.45],
+  [3.7,-1.4,.55],[3.55,-3.55,.65],[3.25,-3.75,.42],[-0.2,-3.8,.4]
+].forEach((p, i) => bush(p[0], p[1], p[2], i));
+
+const swayingCrowns = [];
+function tree(x, z, size = 1){
+  const trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.14 * size, 0.22 * size, 1.5 * size, 8),
+    standard(0x6d4423, 1)
+  );
+  trunk.position.set(x, 0.75 * size, z);
+  trunk.castShadow = true;
+  scene.add(trunk);
+
+  const crown = new THREE.Mesh(bushGeo, bushMats[1]);
+  crown.position.set(x, 2.05 * size, z);
+  crown.scale.set(1.15 * size, 1.05 * size, 1.15 * size);
+  crown.castShadow = true;
+  crown.receiveShadow = true;
+  scene.add(crown);
+  swayingCrowns.push(crown);
+}
+tree(-3.25, 3.15, 0.9);
+tree(3.35, -3.15, 1.05);
+
+const flowerColors = [0xffe14d, 0xffffff, 0xf06a9b, 0xff9f1a];
+for(let i = 0; i < 11; i++){
+  const inLeftBed = i < 7;
+  const x = inLeftBed ? -3.35 + (rnd() - 0.5) * 0.45 : -2.1 + (i - 7) * 0.65;
+  const z = inLeftBed ? -3.1 + i * 0.62 : -3.3 + (rnd() - 0.5) * 0.3;
+  const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.014, 0.014, 0.28, 5),
+    standard(0x2d7b3c, 1)
+  );
+  stem.position.set(x, 0.23, z);
+  scene.add(stem);
+  const blossom = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.075, 0),
+    standard(flowerColors[i % flowerColors.length], 0.75)
+  );
+  blossom.position.set(x, 0.39, z);
+  blossom.castShadow = true;
+  scene.add(blossom);
+}
+
+// Schutting
+const fence = new THREE.Group();
+scene.add(fence);
+for(let x = -4; x <= 4.01; x += 0.5){
+  addBox(fence, 0.09, 0.85, 0.09, x, 0.425, -4.05, woodMat);
+}
+[0.28, 0.65].forEach(y => {
+  addBox(fence, 8.2, 0.09, 0.07, 0, y, -4.05, woodMat);
+});
+
+// Zachte wolken
+const clouds = [];
+const cloudMat = new THREE.MeshBasicMaterial({
+  color: 0xffffff,
+  transparent: true,
+  opacity: 0.58,
+  depthWrite: false
+});
+for(let i = 0; i < 3; i++){
+  const cloud = new THREE.Group();
+  for(let j = 0; j < 4; j++){
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(0.55 + rnd() * 0.35, 12, 8), cloudMat);
+    puff.position.set(j * 0.65 - 1, rnd() * 0.25, rnd() * 0.25);
+    puff.scale.y = 0.65;
+    cloud.add(puff);
+  }
+  cloud.position.set(-6 + i * 5.2, 5.1 + i * 0.35, -7.5);
+  cloud.userData.baseX = cloud.position.x;
+  scene.add(cloud);
+  clouds.push(cloud);
+}
+
+// Gereedschap
+const mower = new THREE.Group();
+const mowerWheels = [];
+const mowerGreen = standard(0x0b8b43, 0.55, 0.1);
+const mowerYellow = standard(0xffd23f, 0.55, 0.05);
+const tireMat = standard(0x202522, 0.95);
+
+addBox(mower, 0.82, 0.28, 0.66, 0, 0.37, 0, mowerGreen);
+addBox(mower, 0.86, 0.09, 0.7, 0, 0.2, 0, mowerYellow);
+addBox(mower, 0.42, 0.16, 0.25, 0, 0.56, -0.05, mowerGreen);
+cylinderBetween(
+  mower,
+  new THREE.Vector3(0, 0.42, -0.28),
+  new THREE.Vector3(0, 1.02, -0.78),
+  0.035,
+  metalMat
+);
+addBox(mower, 0.56, 0.07, 0.09, 0, 1.02, -0.78, standard(0x262b28, 0.8));
+
+const wheelGeo = new THREE.CylinderGeometry(0.16, 0.16, 0.11, 12);
+wheelGeo.rotateZ(Math.PI / 2);
+[[-0.47,-0.25],[0.47,-0.25],[-0.47,0.27],[0.47,0.27]].forEach(p => {
+  const wheel = new THREE.Mesh(wheelGeo, tireMat);
+  wheel.position.set(p[0], 0.16, p[1]);
+  wheel.castShadow = true;
+  mower.add(wheel);
+  mowerWheels.push(wheel);
+});
+mower.position.set(0.75, 0.03, 3.25);
+mower.rotation.y = Math.PI;
+scene.add(mower);
+
+const hoe = new THREE.Group();
+cylinderBetween(
+  hoe,
+  new THREE.Vector3(0, 0.08, 0),
+  new THREE.Vector3(0, 1.08, -0.28),
+  0.035,
+  standard(0xc48a3a, 0.72)
+);
+addBox(hoe, 0.34, 0.06, 0.17, 0, 0.06, 0.08, metalMat);
+hoe.visible = false;
+hoe.position.set(0, -5, 0);
+scene.add(hoe);
+
+const rake = new THREE.Group();
+cylinderBetween(
+  rake,
+  new THREE.Vector3(0, 0.06, 0),
+  new THREE.Vector3(0, 1.12, -0.28),
+  0.035,
+  standard(0xa9743a, 0.8)
+);
+addBox(rake, 0.72, 0.07, 0.09, 0, 0.04, 0, standard(0xc99a4b, 0.7));
+for(let i = 0; i < 7; i++){
+  const tine = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.15, 5), metalMat);
+  tine.position.set(-0.3 + i * 0.1, -0.055, 0.015);
+  tine.castShadow = true;
+  rake.add(tine);
+}
+rake.visible = false;
+rake.position.set(0, -5, 0);
+scene.add(rake);
+
+const tjapTool = new THREE.Group();
+cylinderBetween(
+  tjapTool,
+  new THREE.Vector3(0, 0, 0),
+  new THREE.Vector3(0, 0.72, -0.18),
+  0.035,
+  standard(0xc48a3a, 0.72)
+);
+addBox(tjapTool, 0.28, 0.06, 0.08, 0, 0, 0, metalMat);
+for(let i = -1; i <= 1; i++){
+  const prong = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.22, 5), metalMat);
+  prong.position.set(i * 0.09, -0.11, 0.04);
+  prong.rotation.x = -0.25;
+  tjapTool.add(prong);
+}
+tjapTool.visible = false;
+tjapTool.position.set(0, -5, 0);
+scene.add(tjapTool);
+
+// Animatiepaden
+function createPath(coords){
+  const points = coords.map(p => new THREE.Vector3(p[0], 0, p[1]));
+  const segs = [];
+  let total = 0;
+  for(let i = 0; i < points.length - 1; i++){
+    const a = points[i];
+    const b = points[i + 1];
+    const len = a.distanceTo(b);
+    segs.push({ a, b, len, start: total });
+    total += len;
+  }
+  return { points, segs, total };
+}
+
+function samplePath(path, t, outPos, outTan){
+  const d = THREE.MathUtils.clamp(t, 0, 1) * path.total;
+  let seg = path.segs[path.segs.length - 1];
+  for(const s of path.segs){
+    if(d <= s.start + s.len){
+      seg = s;
+      break;
+    }
+  }
+  const f = seg.len ? THREE.MathUtils.clamp((d - seg.start) / seg.len, 0, 1) : 0;
+  outPos.lerpVectors(seg.a, seg.b, f);
+  outTan.subVectors(seg.b, seg.a).normalize();
+}
+
+const mowerPath = createPath([
+  [-2.25,-2.35],[0.95,-2.35],[0.95,-0.85],[-2.25,-0.85],
+  [-2.25,0.55],[0.95,0.55],[0.95,3.25],[-2.25,3.25]
+]);
+const hoePath = createPath([
+  [1.32,-3.45],[1.32,3.45],[2.78,3.45],[2.78,-3.45]
+]);
+const rakePath = createPath([
+  [-2.25,3.15],[0.95,3.15],[0.95,0.45],[-2.25,0.45],
+  [-2.25,-2.25],[0.95,-2.25]
+]);
+
+const animPos = new THREE.Vector3();
+const animTan = new THREE.Vector3();
+
+function poseTool(group, pos, tan, y){
+  group.position.set(pos.x, y, pos.z);
+  group.lookAt(pos.x + tan.x, y, pos.z + tan.z);
+}
+
+function flatDistanceSq(a, b){
+  const dx = a.x - b.x;
+  const dz = a.z - b.z;
+  return dx * dx + dz * dz;
+}
+
+// Deeltjespool
+const particlePool = [];
+const particleGeo = new THREE.IcosahedronGeometry(0.035, 0);
+for(let i = 0; i < 72; i++){
+  const mesh = new THREE.Mesh(
+    particleGeo,
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+  mesh.visible = false;
+  scene.add(mesh);
+  particlePool.push({
+    mesh,
+    velocity: new THREE.Vector3(),
+    life: 0,
+    maxLife: 1
+  });
+}
+let particleCursor = 0;
+
+function spawnParticles(position, color, count = 7){
+  if(reduced) return;
+  for(let i = 0; i < count; i++){
+    const p = particlePool[particleCursor++ % particlePool.length];
+    p.mesh.visible = true;
+    p.mesh.position.copy(position);
+    p.mesh.position.x += (Math.random() - 0.5) * 0.18;
+    p.mesh.position.z += (Math.random() - 0.5) * 0.18;
+    p.mesh.material.color.setHex(color);
+    p.mesh.scale.setScalar(0.65 + Math.random() * 0.9);
+    p.velocity.set(
+      (Math.random() - 0.5) * 1.7,
+      1.1 + Math.random() * 1.8,
+      (Math.random() - 0.5) * 1.7
+    );
+    p.maxLife = 0.55 + Math.random() * 0.55;
+    p.life = p.maxLife;
+  }
+}
+
+function updateParticles(dt){
+  for(const p of particlePool){
+    if(p.life <= 0) continue;
+    p.life -= dt;
+    if(p.life <= 0){
+      p.mesh.visible = false;
+      continue;
+    }
+    p.velocity.y -= 4.8 * dt;
+    p.mesh.position.addScaledVector(p.velocity, dt);
+    p.mesh.rotation.x += dt * 7;
+    p.mesh.rotation.z += dt * 5;
+    const s = Math.max(0.05, p.life / p.maxLife);
+    p.mesh.scale.multiplyScalar(0.985 + s * 0.015);
+  }
+}
+
+// Status en interactie
+let currentTool = null;
+let statusMode = 'grass';
+let activeAnim = null;
+let hoedCount = 0;
+let tjapCount = 0;
+let rakedCount = 0;
+let lastStatus = '';
+let toastTimer;
+let rotateTimer;
+let elapsed = 0;
+
+const toolButtons = [...document.querySelectorAll('[data-tool]')];
+
+function percent(value, total){
+  return total ? Math.round(value / total * 100) : 100;
+}
+
+function updateStatus(){
+  let text;
+  if(statusMode === 'schoffelen'){
+    const p = percent(hoedCount, surfaceTotal);
+    text = `Schoffelen: ${p}% van de randen schoon${p === 100 ? ' ✓' : ''}`;
+  }else if(statusMode === 'tjappen'){
+    const p = percent(tjapCount, weeds.length);
+    text = `Onkruid: ${p}% verwijderd${p === 100 ? ' ✓' : ''}`;
+  }else if(statusMode === 'harken'){
+    const p = percent(rakedCount, leaves.length);
+    text = `Harken: ${p}% bladeren bijeen${p === 100 ? ' ✓' : ''}`;
+  }else{
+    const p = percent(mowedCount, bladeData.length);
+    text = p === 0
+      ? 'Gras: 0% — nog niet gemaaid…'
+      : `Gras: ${p}% gemaaid${p === 100 ? ' ✓' : ''}`;
+  }
+  if(text !== lastStatus){
+    statusEl.textContent = text;
+    lastStatus = text;
+  }
+}
+
+function toast(message){
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+}
+
+function setActiveButton(type){
+  toolButtons.forEach(button => {
+    const active = button.dataset.tool === type;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function setToolVisibility(type){
+  mower.visible = type === null || type === 'maaien';
+  hoe.visible = type === 'schoffelen';
+  rake.visible = type === 'harken';
+  tjapTool.visible = type === 'tjappen';
+}
+
+function pauseRotation(){
+  clearTimeout(rotateTimer);
+  controls.autoRotate = false;
+}
+
+function scheduleRotation(){
+  clearTimeout(rotateTimer);
+  if(reduced) return;
+  rotateTimer = setTimeout(() => {
+    if(!activeAnim) controls.autoRotate = true;
+  }, 3500);
+}
+
+controls.addEventListener('start', pauseRotation);
+controls.addEventListener('end', scheduleRotation);
+
+function removeWeed(weed, cause = 'tjappen'){
+  if(!weed.userData.alive) return;
+  weed.userData.alive = false;
+  weed.userData.popT = 0;
+  weed.userData.popping = !reduced;
+  if(reduced) weed.visible = false;
+
+  if(weed.userData.surface) hoedCount++;
+  tjapCount++;
+
+  const position = weed.position.clone();
+  position.y += 0.18;
+  spawnParticles(position, cause === 'tjappen' ? 0x6b4226 : 0x87933d, cause === 'tjappen' ? 10 : 6);
+  updateStatus();
+}
+
+function collectLeaf(leaf){
+  const data = leaf.userData;
+  if(data.collected || data.gathering) return;
+  rakedCount++;
+  const target = pilePosition.clone().add(data.offset);
+  if(reduced){
+    leaf.position.copy(target);
+    data.collected = true;
+  }else{
+    data.gathering = true;
+  }
+  updateStatus();
+}
+
+function updateWeeds(dt){
+  for(const weed of weeds){
+    const data = weed.userData;
+    if(data.popping){
+      data.popT += dt * 3.1;
+      const p = Math.min(1, data.popT);
+      weed.scale.setScalar(Math.max(0.001, 1 - p));
+      weed.position.y = data.baseY + Math.sin(p * Math.PI) * 0.34;
+      weed.rotation.y += dt * 9;
+      if(p >= 1){
+        weed.visible = false;
+        data.popping = false;
+      }
+    }else if(data.alive && !reduced){
+      weed.rotation.z = Math.sin(elapsed * 1.5 + data.phase) * 0.025;
+    }
+  }
+}
+
+const leafTarget = new THREE.Vector3();
+function updateLeaves(dt){
+  for(const leaf of leaves){
+    const data = leaf.userData;
+    if(!data.gathering) continue;
+    leafTarget.copy(pilePosition).add(data.offset);
+    const alpha = 1 - Math.exp(-dt * 5.5);
+    leaf.position.lerp(leafTarget, alpha);
+    leaf.rotation.z += data.spin * dt;
+    if(leaf.position.distanceToSquared(leafTarget) < 0.0015){
+      leaf.position.copy(leafTarget);
+      data.gathering = false;
+      data.collected = true;
+    }
+  }
+}
+
+function completeTool(type){
+  activeAnim = null;
+
+  if(type === 'maaien'){
+    cutGrassAt(null, 0, true);
+    samplePath(mowerPath, 1, animPos, animTan);
+    poseTool(mower, animPos, animTan, 0.03);
+    toast('MAAIEN KLAAR! Een strak gazon, netjes afgestreken 🌱');
+  }else if(type === 'schoffelen'){
+    weeds.forEach(w => {
+      if(w.userData.alive && w.userData.surface) removeWeed(w, 'schoffelen');
+    });
+    samplePath(hoePath, 1, animPos, animTan);
+    poseTool(hoe, animPos, animTan, 0.08);
+    toast('Randen schoon — onkruid langs de paden is weg!');
+  }else if(type === 'tjappen'){
+    weeds.forEach(w => {
+      if(w.userData.alive) removeWeed(w, 'tjappen');
+    });
+    tjapTool.visible = false;
+    toast('TJAK-TJAK! Onkruid met wortel en al weg 💥');
+  }else if(type === 'harken'){
+    leaves.forEach(collectLeaf);
+    samplePath(rakePath, 1, animPos, animTan);
+    poseTool(rake, animPos, animTan, 0.12);
+    toast('Netjes geharkt — alle bladeren op één hoop 🍂');
+  }
+
+  updateStatus();
+  scheduleRotation();
+}
+
+function startTool(type){
+  if(type === 'reset'){
+    resetGarden();
+    return;
+  }
+
+  activeAnim = null;
+  currentTool = type;
+  statusMode = type;
+  setActiveButton(type);
+  setToolVisibility(type);
+  pauseRotation();
+  updateStatus();
+
+  if(type === 'maaien' && mowedCount === bladeData.length){
+    toast('Het gazon is al helemaal gemaaid.');
+    scheduleRotation();
+    return;
+  }
+  if(type === 'schoffelen' && hoedCount === surfaceTotal){
+    toast('De paden en randen zijn al schoongemaakt.');
+    scheduleRotation();
+    return;
+  }
+  if(type === 'tjappen' && tjapCount === weeds.length){
+    tjapTool.visible = false;
+    toast('Al het onkruid is al verwijderd.');
+    scheduleRotation();
+    return;
+  }
+  if(type === 'harken' && rakedCount === leaves.length){
+    toast('Alle bladeren liggen al netjes op de hoop.');
+    scheduleRotation();
+    return;
+  }
+
+  if(reduced){
+    completeTool(type);
+    return;
+  }
+
+  if(type === 'maaien'){
+    activeAnim = { type, t: 0, duration: 5.4 };
+  }else if(type === 'schoffelen'){
+    activeAnim = { type, t: 0, duration: 4.6 };
+  }else if(type === 'harken'){
+    activeAnim = { type, t: 0, duration: 5.0 };
+  }else if(type === 'tjappen'){
+    const targets = weeds.filter(w => w.userData.alive);
+    activeAnim = {
+      type,
+      t: 0,
+      duration: Math.max(1.8, targets.length * 0.18),
+      targets,
+      next: 0
+    };
+    if(targets.length){
+      tjapTool.position.set(
+        targets[0].position.x,
+        targets[0].position.y + 0.5,
+        targets[0].position.z
+      );
+    }
+  }
+}
+
+function updateActiveAnimation(dt){
+  if(!activeAnim) return;
+  const a = activeAnim;
+  a.t = Math.min(1, a.t + dt / a.duration);
+  const t = a.t;
+
+  if(a.type === 'maaien'){
+    samplePath(mowerPath, t, animPos, animTan);
+    poseTool(mower, animPos, animTan, 0.03);
+    mowerWheels.forEach(w => { w.rotation.x -= dt * 11; });
+    cutGrassAt(mower.position, 0.72);
+    if(Math.random() < dt * 9){
+      const p = mower.position.clone();
+      p.y = 0.18;
+      p.x += (Math.random() - 0.5) * 0.55;
+      spawnParticles(p, 0x76a743, 1);
+    }
+  }else if(a.type === 'schoffelen'){
+    samplePath(hoePath, t, animPos, animTan);
+    poseTool(hoe, animPos, animTan, 0.08);
+    hoe.rotateZ(Math.sin(elapsed * 18) * 0.12);
+    weeds.forEach(w => {
+      if(w.userData.alive && w.userData.surface && flatDistanceSq(w.position, hoe.position) < 0.72){
+        removeWeed(w, 'schoffelen');
+      }
+    });
+  }else if(a.type === 'harken'){
+    samplePath(rakePath, t, animPos, animTan);
+    poseTool(rake, animPos, animTan, 0.12);
+    rake.rotateZ(Math.sin(elapsed * 13) * 0.08);
+    leaves.forEach(leaf => {
+      if(flatDistanceSq(leaf.position, rake.position) < 0.82) collectLeaf(leaf);
+    });
+  }else if(a.type === 'tjappen'){
+    while(
+      a.next < a.targets.length &&
+      t >= (a.next + 1) / a.targets.length
+    ){
+      const weed = a.targets[a.next];
+      if(weed.userData.alive){
+        tjapTool.visible = true;
+        tjapTool.position.set(
+          weed.position.x,
+          weed.position.y + 0.5,
+          weed.position.z
+        );
+        tjapTool.rotation.set(0.15, elapsed * 3, Math.sin(elapsed * 22) * 0.3);
+        removeWeed(weed, 'tjappen');
+      }
+      a.next++;
+    }
+  }
+
+  if(t >= 1) completeTool(a.type);
+}
+
+function resetGarden(){
+  activeAnim = null;
+  currentTool = null;
+  statusMode = 'grass';
+  mowedCount = 0;
+  hoedCount = 0;
+  tjapCount = 0;
+  rakedCount = 0;
+
+  bladeData.forEach((b, i) => {
+    b.cut = false;
+    b.growth = 1;
+    writeBlade(i);
+    grass.setColorAt(i, b.color);
+  });
+  grass.instanceMatrix.needsUpdate = true;
+  grass.instanceColor.needsUpdate = true;
+  grassDirty = false;
+
+  weeds.forEach(w => {
+    const data = w.userData;
+    data.alive = true;
+    data.popping = false;
+    data.popT = 0;
+    w.visible = true;
+    w.scale.setScalar(1);
+    w.position.y = data.baseY;
+    w.rotation.set(0, data.baseRotY, 0);
+  });
+
+  leaves.forEach(leaf => {
+    const data = leaf.userData;
+    data.collected = false;
+    data.gathering = false;
+    leaf.visible = true;
+    leaf.position.copy(data.home);
+    leaf.rotation.copy(data.homeRot);
+  });
+
+  particlePool.forEach(p => {
+    p.life = 0;
+    p.mesh.visible = false;
+  });
+
+  mower.position.set(0.75, 0.03, 3.25);
+  mower.rotation.set(0, Math.PI, 0);
+  hoe.position.set(0, -5, 0);
+  hoe.rotation.set(0, 0, 0);
+  rake.position.set(0, -5, 0);
+  rake.rotation.set(0, 0, 0);
+  tjapTool.position.set(0, -5, 0);
+  tjapTool.rotation.set(0, 0, 0);
+
+  setToolVisibility(null);
+  setActiveButton(null);
+  controls.reset();
+  controls.update();
+  clearTimeout(rotateTimer);
+  controls.autoRotate = !reduced;
+  updateStatus();
+  toast('Tuin gereset — alles is weer groeiend en rommelig!');
+}
+
+document.getElementById('sceneBtns').addEventListener('click', event => {
+  const button = event.target.closest('button[data-tool]');
+  if(!button) return;
+  startTool(button.dataset.tool);
+});
+
+// Klikken in de tuin, zonder OrbitControls-slepen te verwarren met een klik
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let pointerDown = null;
+
+function updateRay(event){
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+}
+
+function handleGardenClick(event){
+  if(activeAnim) return;
+  updateRay(event);
+
+  const weedHit = raycaster
+    .intersectObjects(weedPickables, false)
+    .find(hit => hit.object.userData.weedRoot?.userData.alive);
+
+  const groundHit = raycaster.intersectObject(ground, false)[0];
+  if(!groundHit && !weedHit) return;
+
+  if(!currentTool){
+    toast('Kies eerst Maaien, Schoffelen, Tjappen of Harken.');
+    return;
+  }
+
+  statusMode = currentTool;
+
+  if(currentTool === 'tjappen'){
+    if(weedHit){
+      const weed = weedHit.object.userData.weedRoot;
+      tjapTool.visible = true;
+      tjapTool.position.set(
+        weed.position.x,
+        weed.position.y + 0.5,
+        weed.position.z
+      );
+      tjapTool.rotation.set(0.15, elapsed * 3, Math.sin(elapsed * 22) * 0.3);
+      removeWeed(weed, 'tjappen');
+      setTimeout(() => {
+        if(!activeAnim && currentTool === 'tjappen') tjapTool.visible = false;
+      }, 420);
+    }else{
+      toast('Klik op een onkruidpol om die met de wortel eruit te tjappen.');
+    }
+  }else if(currentTool === 'maaien' && groundHit){
+    const changed = cutGrassAt(groundHit.point, 0.72);
+    if(changed){
+      const p = groundHit.point.clone();
+      p.y = 0.16;
+      spawnParticles(p, 0x76a743, Math.min(10, changed));
+    }else{
+      toast('Dit stuk gras is al gemaaid.');
+    }
+  }else if(currentTool === 'schoffelen' && groundHit){
+    let changed = 0;
+    weeds.forEach(w => {
+      if(
+        w.userData.alive &&
+        w.userData.surface &&
+        flatDistanceSq(w.position, groundHit.point) < 0.9
+      ){
+        removeWeed(w, 'schoffelen');
+        changed++;
+      }
+    });
+    if(!changed) toast('Hier is geen onkruid langs de rand om te schoffelen.');
+  }else if(currentTool === 'harken' && groundHit){
+    let changed = 0;
+    leaves.forEach(leaf => {
+      const data = leaf.userData;
+      if(
+        !data.collected &&
+        !data.gathering &&
+        flatDistanceSq(leaf.position, groundHit.point) < 1
+      ){
+        collectLeaf(leaf);
+        changed++;
+      }
+    });
+    if(!changed) toast('Hier liggen geen losse bladeren meer.');
+  }
+
+  updateStatus();
+}
+
+canvas.addEventListener('pointerdown', event => {
+  if(event.button !== 0) return;
+  pointerDown = {
+    x: event.clientX,
+    y: event.clientY,
+    time: performance.now()
+  };
+});
+
+canvas.addEventListener('pointerup', event => {
+  if(!pointerDown || event.button !== 0) return;
+  const down = pointerDown;
+  pointerDown = null;
+  const distance = Math.hypot(event.clientX - down.x, event.clientY - down.y);
+  const duration = performance.now() - down.time;
+  if(distance < 7 && duration < 650) handleGardenClick(event);
+});
+
+canvas.addEventListener('pointercancel', () => {
+  pointerDown = null;
+});
+
+// Responsief renderen
+function resize(){
+  const width = wrap.clientWidth;
+  const height = wrap.clientHeight;
+  if(!width || !height) return;
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+}
+
+if('ResizeObserver' in window){
+  new ResizeObserver(resize).observe(wrap);
+}else{
+  window.addEventListener('resize', resize);
+}
+resize();
+
+// Hoofdanimatie
+const clock = new THREE.Clock();
+
+function animate(){
+  const dt = Math.min(clock.getDelta(), 0.05);
+  elapsed += dt;
+
+  updateActiveAnimation(dt);
+  updateGrass(dt);
+  updateWeeds(dt);
+  updateLeaves(dt);
+  updateParticles(dt);
+
+  if(!reduced){
+    swayingCrowns.forEach((crown, i) => {
+      crown.rotation.z = Math.sin(elapsed * 0.72 + i * 1.7) * 0.025;
+    });
+    clouds.forEach((cloud, i) => {
+      cloud.position.x = cloud.userData.baseX + Math.sin(elapsed * 0.12 + i) * 0.55;
+    });
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+setToolVisibility(null);
+setActiveButton(null);
+updateStatus();
+renderer.setAnimationLoop(animate);
+</script>
+</body>
+</html>
