@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103f30">
+<title>AURA_CUTZZ — 3D Tuinonderhoud Poster | Uw Tuin, Onze Zorg!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;0,900;1,800;1,900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#103f30;--ink:#103b2b;--lime:#cefa62;--paper:#fffef0;--pad:clamp(30px,4.4vw,60px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:grid;align-items:center;background:#e7eddb;color:var(--paper);font-family:'Outfit',Arial,sans-serif;overflow-x:hidden}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;color:inherit;border:0;background:none}
+a{color:inherit;text-decoration:none}
+svg{display:block;flex-shrink:0}
+#bg3d{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 12%,#f6f6e8,transparent 58%),radial-gradient(ellipse at 90% 80%,#d0e2c3,transparent 65%)}
+#poster-wrap{position:relative;width:min(94%,1190px);margin:clamp(20px,3vw,44px) auto}
+.poster{isolation:isolate;position:relative;overflow:hidden;border-radius:32px;background:radial-gradient(ellipse at 74% 44%,#397d4e 0%,#1c603f 29%,transparent 59%),linear-gradient(125deg,#0b342a,#104a34 65%,#0d3829);box-shadow:0 30px 70px -28px #315b435e,0 5px 12px #24472d12}
+.botanical{position:absolute;z-index:-1;pointer-events:none;width:100%;height:100%;inset:0;color:#8bd272;opacity:.11}
+.brand-row{margin:0 var(--pad);min-height:clamp(82px,7.6vw,98px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #d9ffca35}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:clamp(38px,3.5vw,48px);height:auto;color:var(--lime)}
+h1{font-weight:800;font-size:clamp(25px,2.65vw,36px);letter-spacing:-.055em;line-height:1;transform:skewX(-7deg)}
+h1 .accent{color:var(--lime)}
+.location{display:flex;align-items:center;gap:9px;font-size:clamp(14px,1.3vw,17px);font-weight:600;color:#f1f9e6}
+.location svg{width:22px;height:22px;color:var(--lime)}
+.hero{display:grid;grid-template-columns:40% 60%;grid-template-areas:'title scene' 'services scene';grid-template-rows:auto 1fr;min-height:min(45.5vw,561px);position:relative}
+.headline{grid-area:title;position:relative;z-index:2;pointer-events:none;padding:clamp(32px,3.6vw,48px) 0 0 var(--pad)}
+h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(55px,6.65vw,85px);font-weight:800;letter-spacing:-.062em;line-height:1.015;white-space:nowrap;text-wrap:nowrap}
+h2 .hl{display:block;width:max-content;position:relative;font-weight:800;font-style:italic;color:var(--lime);padding-right:.08em}
+.flourish{position:absolute;right:0;bottom:-.19em;width:54%;height:.22em;overflow:visible}
+.services{grid-area:services;position:relative;z-index:3;align-self:center;margin:clamp(29px,3.2vw,43px) 0 clamp(28px,3.5vw,48px) var(--pad);width:calc(100% - var(--pad) - 3vw);max-width:363px}
+.service{display:flex;position:relative;align-items:center;gap:16px;min-height:clamp(47px,4.45vw,57px);width:100%;text-align:left;font-weight:600;font-size:clamp(16px,1.55vw,20px);letter-spacing:-.018em;transition:color .2s}
+.service+.service{border-top:1px solid #c7efbc35}
+.service .tool-icon{width:29px;height:29px;color:var(--lime);stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.play{display:grid;place-items:center;width:26px;height:26px;margin-left:auto;border:1px solid #d8f5d774;color:#ebffe8;border-radius:50%;flex-shrink:0;transition:background .2s,color .2s,transform .2s}
+.play:before{content:'';display:block;margin-left:2px;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.service:hover,.service.active{color:var(--lime)}
+.service:hover .tool-icon{transform:translateY(-2px)}
+.service:hover .play,.service.active .play{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:scale(1.08)}
+.service.done .play:before{border:0;border-left:2px solid;border-bottom:2px solid;width:10px;height:5px;transform:rotate(-45deg);margin:-2px 0 0}
+#sceneWrap{grid-area:scene;min-width:0;position:relative;display:flex;flex-direction:column;margin:0 1.2% 0 -2%}
+.viewport{position:relative;flex:1;min-height:0;isolation:isolate}
+.viewport:before{content:'';position:absolute;inset:68% 13% 0;border-radius:50%;background:radial-gradient(ellipse,#001e18a6,transparent 69%);filter:blur(9px);pointer-events:none}
+.viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}
+.viewport canvas:active{cursor:grabbing}
+#scene3d{visibility:hidden}
+#sceneWrap.ready #scene3d{visibility:visible}
+#sceneWrap.ready #sceneFallback{visibility:hidden}
+.scene-meta{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:19px;min-height:52px;padding:0 10px 20px;color:#d5ead7;font-size:13px;font-weight:600}
+.scene-hint,.reset{display:inline-flex;align-items:center;gap:8px}
+.scene-hint svg{width:22px;height:22px;color:var(--lime)}
+.scene-status{color:var(--lime);font-variant-numeric:tabular-nums}
+.scene-status:empty{display:none}
+.scene-meta:has(.scene-status:not(:empty)) .scene-hint{display:none}
+.reset{padding:7px 12px;border:1px solid #dcffdf52;border-radius:20px;transition:background .2s,color .2s}
+.reset svg{width:15px;height:15px}
+.reset:hover{color:var(--ink);background:var(--lime)}
+.spark{position:absolute;pointer-events:none;color:#e3ff96;opacity:.8;width:24px;height:30px;z-index:-1}
+.spark.one{left:12%;top:25%}.spark.two{right:11%;top:16%;width:17px}.spark.three{right:8%;top:25%;width:8px}
+.contact{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.1vw,29px) var(--pad);background:var(--lime);color:var(--ink)}
+.phone-card{display:flex;align-items:center;gap:16px;font-size:clamp(29px,3.25vw,43px);font-weight:800;line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
+.ring{display:grid;place-items:center;background:var(--ink);color:var(--lime);width:51px;height:51px;border-radius:50%;animation:ring 1.8s ease-in-out infinite}
+.ring svg{height:24px;width:24px}
+@keyframes ring{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg) scale(1.035)}}
+.cta-row{display:flex;align-items:center;gap:12px}
+.cta{display:inline-flex;justify-content:center;align-items:center;gap:9px;border:1.8px solid var(--ink);padding:14px 25px;border-radius:40px;font-size:17px;font-weight:700;line-height:1.2;transition:transform .2s,box-shadow .2s}
+.cta svg{width:22px;height:22px}
+.wapp{background:var(--ink);color:#fff}
+.cta:hover{transform:translateY(-3px);box-shadow:0 6px 12px #143e2726}
+.cta:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.contact a:focus-visible{outline-color:#103b2b}
+#toast{
+  position:fixed;
+  left:50%;
+  transform:translate(-50%,180px);
+  bottom:20px;
+  z-index:99;
+  background:#0b3529;color:#fffef0;border:1px solid #d4f99f66;padding:12px 20px;border-radius:20px;
+  font-weight:600;font-size:.9rem;box-shadow:0 10px 24px #102e2430;transition:transform .35s cubic-bezier(.2,1.4,.4,1);
+  width:max-content;max-width:calc(100vw - 28px);text-align:center;pointer-events:none;
+}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:960px){
+  :root{--pad:32px}
+  .poster{border-radius:26px}
+  .hero{grid-template-columns:41% 59%}
+  .services{width:calc(100% - var(--pad) - 14px)}
+  .service{gap:11px;font-size:16px;min-height:48px}
+  .service .tool-icon{width:25px;height:25px}
+  .play{width:23px;height:23px}
+  .scene-meta{padding-bottom:16px;font-size:12px;gap:12px}
+  .ring{height:43px;width:43px}
+  .phone-card{gap:11px}
+  .cta{padding:12px 18px;font-size:15px}
+}
+@media(max-width:760px){
+  :root{--pad:clamp(17px,4.7vw,30px)}
+  #poster-wrap{width:min(96%,610px);margin:12px auto}
+  .poster{border-radius:24px;background:radial-gradient(ellipse at 55% 43%,#367f4c,transparent 52%),linear-gradient(155deg,#0b362a,#16553b 58%,#0c372c)}
+  .brand-row{min-height:74px;gap:10px}
+  .brand{gap:7px}.logo{width:33px}h1{font-size:clamp(20px,5.1vw,28px)}
+  .location{font-size:clamp(11px,2.65vw,14px);line-height:1.25;gap:5px}
+  .location svg{width:17px;height:17px}
+  .location span{max-width:133px}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto auto;grid-template-areas:'title' 'scene' 'services'}
+  .headline{padding:25px 0 6px;text-align:center}
+  h2{font-size:clamp(32px,8.55vw,54px);letter-spacing:-.065em}
+  h2 .hl{display:inline-block}
+  #sceneWrap{margin:4px 0 0}
+  .viewport{flex:none;aspect-ratio:1.27;width:100%}
+  .scene-meta{min-height:36px;padding:0 10px 2px;gap:15px}
+  .scene-hint{gap:5px}.scene-hint svg{width:20px;height:20px}
+  .reset{padding:6px 10px}
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px var(--pad) 23px;max-width:none;width:auto}
+  .services .service{border:1px solid #b4efb73b;border-radius:13px;background:#0a352c55;min-height:60px;line-height:1.16;padding:10px;gap:9px;font-size:clamp(13px,3.3vw,17px)}
+  .service .tool-icon{width:24px;height:24px}
+  .play{width:18px;height:18px;border:0;color:var(--lime)}
+  .play:before{border-left-width:6px;border-top-width:4px;border-bottom-width:4px}
+  .contact{flex-direction:column;gap:17px;padding:21px var(--pad) 23px}
+  .phone-card{font-size:clamp(30px,7.5vw,38px)}
+  .ring{width:39px;height:39px}.ring svg{width:20px;height:20px}
+  .cta-row{width:100%;gap:10px;justify-content:center}
+  .cta{flex:1;max-width:220px;font-size:16px;padding:12px 10px}
+}
+@media(max-width:410px){
+  .brand-row{min-height:66px}.logo{width:28px}.location span{max-width:106px}
+  .services{gap:7px}.services .service{gap:6px;padding:9px 7px;font-size:12.5px}
+  .service .tool-icon{width:21px;height:21px}.play{width:14px}
+  .scene-meta{font-size:11px;gap:9px}
+}
+@media(max-width:350px){
+  :root{--pad:13px}.logo{width:23px}h1{font-size:18px}.location{font-size:10px}
+  h2{font-size:8.4vw}.services .service{font-size:12px}.play{display:none}
+  .cta{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="bg3d" aria-hidden="true"></div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.4 2.4c.9-.2 1.6.1 2 .9l2 4.3c.3.7.2 1.3-.4 1.9l-1.7 1.6c1.1 2.3 2.8 4 5 5l1.8-1.7c.5-.5 1.2-.7 1.9-.4l4.1 1.9c.8.4 1.1 1.1 1 1.9-.5 2.8-2.3 4.3-5 4.1C9.3 21.2 2.8 14.5 2.1 7.2 1.8 4.6 3.4 2.9 6.4 2.4Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 32"><path fill="currentColor" d="M12 0C13 12 15 14 24 16 15 17 13 20 12 32 11 20 9 17 0 16 9 14 11 12 12 0Z"/></symbol>
+  </defs>
+</svg>
+<main id="poster-wrap">
+  <article class="poster" id="poster">
+    <svg class="botanical" viewBox="0 0 1190 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="currentColor">
+        <path d="M1200 18Q1083 55 1013 185Q1119 111 1200 113ZM1199 92Q1098 140 1075 242Q1139 164 1200 177ZM1200 162Q1144 198 1145 271Q1173 231 1200 230Z"/>
+        <path d="M-8 700Q123 588 107 467Q64 562-8 613ZM-8 623Q47 526 23 421Q10 497-8 519ZM-8 706Q93 600 214 621Q103 636 75 700Z"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.3" fill="none"><ellipse cx="854" cy="412" rx="389" ry="275" transform="rotate(-16 854 412)"/><ellipse cx="854" cy="412" rx="414" ry="299" transform="rotate(-16 854 412)"/><ellipse cx="854" cy="412" rx="438" ry="322" transform="rotate(-16 854 412)"/></g>
+    </svg>
+    <header class="brand-row">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 52 48" fill="currentColor" aria-hidden="true"><path d="M4 37C6 20 15 9 29 2 20 12 16 24 16 35ZM19 35C22 16 33 6 50 4 37 13 32 24 30 35ZM33 35C36 25 42 19 51 17L43 35ZM2 39H44L40 45H0Z"/></svg>
+        <h1>AURA<span class="accent">_CUTZZ</span></h1>
+      </div>
+      <div class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>Lelydorp en omgeving, Wanica</span></div>
+    </header>
+    <div class="hero" id="sceneBtns">
+      <div class="headline"><h2>Uw Tuin, <span class="hl">Onze Zorg!<svg class="flourish" viewBox="0 0 235 20" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 16C69-3 166-3 232 9Q237 11 229 12C147 6 87 9 5 20Q-2 20 2 16Z"/></svg></span></h2></div>
+      <section id="sceneWrap" aria-label="Interactieve 3D-tuin">
+        <div class="viewport" id="viewport">
+          <svg class="spark one" aria-hidden="true"><use href="#spark"/></svg><svg class="spark two" aria-hidden="true"><use href="#spark"/></svg><svg class="spark three" aria-hidden="true"><use href="#spark"/></svg>
+          <canvas id="sceneFallback" aria-label="Draaibare tuin met grasmaaier, palmbomen en bloemen"></canvas>
+          <canvas id="scene3d" aria-label="Interactieve 3D-tuin van AURA_CUTZZ"></canvas>
+        </div>
+        <div class="scene-meta">
+          <div class="scene-hint"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7C-3 12 4 18 14 18s17-6 9-11M5 3v5H0M12 14l4 4-4 4"/><path d="M10 5q4-1 8 0"/></svg>Sleep om te draaien</div>
+          <div class="scene-status" id="sceneStatus" aria-live="polite"></div>
+          <button class="reset" type="button" data-tool="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Reset</button>
+        </div>
+      </section>
+      <div class="services" aria-label="Bekijk onze diensten in de tuin">
+        <button type="button" class="service" data-tool="maaien" aria-pressed="false"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="24" r="3.4"/><circle cx="24" cy="24" r="3.4"/><path d="M11.5 24h9M4.5 22v-4h22l1 4M10 18v-5h10l2 5M9 18 5 6H2M14 13v-2h4M16 21h2"/></svg><span>Gras maaien</span><span class="play" aria-hidden="true"></span></button>
+        <button type="button" class="service" data-tool="schoffelen" aria-pressed="false"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m17 15 9-12 3 2-9 12M16 14l6 5-3 4-6-5zM13 18Q6 19 3 26q7 4 16-3M8 27l4-4m11 4h6M3 11h6M6 8v6"/></svg><span>Terrein schoonmaken</span><span class="play" aria-hidden="true"></span></button>
+        <button type="button" class="service" data-tool="tjappen" aria-pressed="false"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 20Q15 8 6 7q-2 10 10 10M16 17Q15 5 27 4q1 10-11 13M4 21h8m8 0h8M16 18v10m0-6-5 5m5-4 5 5M16 4v5"/></svg><span>Onkruid verwijderen</span><span class="play" aria-hidden="true"></span></button>
+        <button type="button" class="service" data-tool="harken" aria-pressed="false"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V16M16 20C5 20 3 14 3 9c9 0 13 4 13 11ZM16 16C15 7 21 4 29 4c0 9-5 13-13 12ZM16 20l-7-6m7 2 7-7M6 28h20"/></svg><span>Tuinonderhoud</span><span class="play" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <footer class="contact">
+      <a class="phone-card" id="phoneCard" href="tel:+5978773855" aria-label="Bel AURA_CUTZZ: +597 877-3855"><span class="ring"><svg aria-hidden="true"><use href="#phone"/></svg></span><strong>+597 877-3855</strong></a>
+      <div class="cta-row">
+        <a class="cta tel-link" id="telLinkMini" href="tel:+5978773855"><svg aria-hidden="true"><use href="#phone"/></svg>Bellen</a>
+        <a class="cta wapp" id="waBtn" href="https://wa.me/5978773855?text=Hallo%20AURA_CUTZZ%21%20Ik%20wil%20graag%20meer%20informatie%20over%20gras%20maaien%2C%20terrein%20schoonmaken%2C%20onkruid%20verwijderen%20of%20tuinonderhoud." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.5 16.8a9.6 9.6 0 1 1 3.9 3.8L2 22Z"/><path fill="currentColor" d="M8.2 6.8c.6-.3 1.2-.2 1.5.5l1 2.2c.2.4-.2.9-.9 1.6.7 1.7 1.9 2.7 3.6 3.4l1-1.2c.3-.3.6-.3.9-.2l2.1 1c.7.4.5 1.2.2 1.8-.5 1.1-1.6 1.6-2.9 1.3-3.9-.9-7-4-7.7-7.3-.3-1.3.1-2.5 1.2-3.1Z"/></svg>WhatsApp</a>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<div id="toast" role="status" aria-live="polite">✨ Tuin bijgewerkt door AURA_CUTZZ!</div>
+
+<script>
+(() => {
+'use strict';
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('scene3d');
+const wrap = document.getElementById('sceneWrap');
+const viewport = document.getElementById('viewport');
+const fallback = document.getElementById('sceneFallback');
+const statusEl = document.getElementById('sceneStatus');
+const toastEl = document.getElementById('toast');
+const ctx = fallback.getContext('2d');
+const TAU = Math.PI*2;
+const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
+const cos=Math.cos, sin=Math.sin;
+let seed = 92821;
+function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+class V {
+  constructor(x=0,y=0,z=0){this.set(x,y,z)}
+  set(x,y,z){this.x=x;this.y=y;this.z=z;return this}
+  copy(v){return this.set(v.x,v.y,v.z)}
+  clone(){return new V(this.x,this.y,this.z)}
+  add(v){return this.set(this.x+v.x,this.y+v.y,this.z+v.z)}
+  addScaledVector(v,k){return this.set(this.x+v.x*k,this.y+v.y*k,this.z+v.z*k)}
+  subVectors(a,b){return this.set(a.x-b.x,a.y-b.y,a.z-b.z)}
+  distanceToSquared(b){return (this.x-b.x)**2+(this.y-b.y)**2+(this.z-b.z)**2}
+  distanceTo(b){return Math.sqrt(this.distanceToSquared(b))}
+  normalize(){const d=Math.hypot(this.x,this.y,this.z)||1;return this.set(this.x/d,this.y/d,this.z/d)}
+  lerpVectors(a,b,t){return this.set(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,a.z+(b.z-a.z)*t)}
+  lerp(b,t){return this.lerpVectors(this,b,t)}
+  setScalar(s){return this.set(s,s,s)}
+  multiplyScalar(s){return this.set(this.x*s,this.y*s,this.z*s)}
+}
+const parts=[];
+function part(parent=null){
+  const p={position:new V(),rotation:new V(),scale:new V(1,1,1),faces:[],visible:true,userData:{},parent,children:[],mesh:null};
+  p.rotateZ=a=>{p.rotation.z+=a};
+  if(parent)parent.children.push(p);else parts.push(p);
+  return p;
+}
+const garden=part();
+function tint(c,k){return (Math.min(255,Math.round((c>>16)*k))<<16)|(Math.min(255,Math.round((c>>8&255)*k))<<8)|Math.min(255,Math.round((c&255)*k))}
+function face(p,points,c,layer=0,finish=0){p.faces.push({points,c,layer,finish})}
+function ring(x,y,z,rx,rz,n=10,phase=0){return Array.from({length:n},(_,i)=>[x+rx*cos(phase+i*TAU/n),y,z+rz*sin(phase+i*TAU/n)])}
+function rounded(x,y,z,w,d,r,n=3){
+  const a=[];r=Math.min(w/2,d/2,r);
+  for(let i=0;i<4;i++)for(let j=0;j<=n;j++){
+    const t=(i+j/n)*Math.PI/2;
+    a.push([x+(i===0||i===3?1:-1)*(w/2-r)+r*cos(t),y,z+(i<2?1:-1)*(d/2-r)+r*sin(t)]);
+  }return a;
+}
+function loft(p,rings,c,layer=0,finish=0,cap=true){
+  for(let k=1;k<rings.length;k++){
+    const a=rings[k-1],b=rings[k];
+    for(let i=0;i<a.length;i++){
+      const j=(i+1)%a.length;
+      face(p,[a[i],b[i],b[j],a[j]],Array.isArray(c)?c[k-1]:c,layer,finish);
+    }
+  }
+  if(cap){face(p,rings.at(-1).slice().reverse(),Array.isArray(c)?c.at(-1):c,layer,finish);face(p,rings[0],Array.isArray(c)?c[0]:c,layer,finish)}
+}
+function box(p,x,y,z,w,h,d,c,r=.025,finish=0){
+  const b=Math.min(r,h*.32,w*.2,d*.2),a=Math.max(.001,Math.min(w,d)*.015);
+  loft(p,[rounded(x,y-h/2,z,w-2*b,d-2*b,a,2),rounded(x,y-h/2+b,z,w,d,r,2),rounded(x,y+h/2-b,z,w,d,r,2),rounded(x,y+h/2,z,w-2*b,d-2*b,a,2)],c,0,finish);
+}
+function ball(p,x,y,z,rx,ry,rz,c,n=8,finish=0){
+  const rs=[];
+  for(let i=0;i<=5;i++){
+    const t=Math.PI*(i/5-.5),s=Math.max(.008,cos(t));
+    rs.push(ring(x,y+ry*sin(t),z,rx*s,rz*s,n,.15));
+  }
+  loft(p,rs,c,0,finish);
+}
+function rod(p,a,b,r,c,end=r,n=8,finish=0){
+  const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],l=Math.hypot(dx,dy,dz)||1;
+  const h=Math.hypot(dx,dz),u=h?[dz/h,0,-dx/h]:[1,0,0];
+  const v=[-u[2]*dy/l,(u[2]*dx-u[0]*dz)/l,u[0]*dy/l];
+  const section=(q,s)=>Array.from({length:n},(_,i)=>q.map((k,j)=>k+s*(u[j]*cos(i*TAU/n)+v[j]*sin(i*TAU/n))));
+  loft(p,[section(a,r),section(b,end)],c,0,finish);
+}
+function shade(p,x,z,rx,rz,y=.012){face(p,ring(x,y,z,rx,rz,20).reverse(),0x123c24,-3,2)}
+const initialAz=.48,initialEl=.565;
+let az=initialAz,el=initialEl,zoom=1,auto=!reduced,viewW=1,viewH=1,unit=1,mid=0;
+let renderer=null,scene=null,camera=null,controls=null,THREE=null,grassMesh=null,webReady=false;
+let onWeb=false;
+const base=part();
+const earth=0x945336;
+const soilRing=(y,w,d,r)=>rounded(0,y,0,w,d,r,6);
+loft(base,[soilRing(-.89,8.15,6.5,.7),soilRing(-.76,8.57,6.93,.83),soilRing(-.51,8.7,7.06,.85),soilRing(-.21,8.73,7.09,.85)],[0x593329,0x77432e,earth],-7);
+loft(base,[soilRing(-.29,8.7,7.07,.86),soilRing(-.19,8.87,7.22,.88),soilRing(-.058,8.87,7.22,.88),soilRing(0,8.76,7.11,.86)],[0x327432,0x509e37,0x91cc43],-6);
+const turf=0x89c842;
+face(base,soilRing(.001,8.74,7.09,.86).reverse(),turf,-5);
+function limitZ(x){return 2.685+Math.sqrt(Math.max(0,.86**2-Math.max(0,Math.abs(x)-3.51)**2))}
+for(let i=0;i<10;i++){
+  const x=-4.36+i*.872,strip=[];
+  for(let j=0;j<=10;j++){const u=x+j*.0872;strip.push([u,.005,-limitZ(u)])}
+  for(let j=10;j>=0;j--){const u=x+j*.0872;strip.push([u,.005,limitZ(u)])}
+  face(base,strip.reverse(),i%2?0x91ce47:0x7dbd3c,-4);
+}
+for(let side of [-1,1])for(let i=0;i<25;i++){
+  const x=-3.43+rnd()*6.86,y=-.35-rnd()*.31,z=side*(3.535+(y+.51)*.055),w=.025+rnd()*.055;
+  face(base,[[x-w,y,z],[x,y+w*.68,z+.006*side],[x+w,y,z],[x,y-w*.6,z+.006*side]],i%3?0xb9794e:0x643c2c,-6);
+}
+const pathX=z=>2.14+.53*Math.sin(z*.79+.32);
+for(let i=0;i<9;i++){
+  const z=-3.04+i*.755,x=pathX(z);
+  const stone=part();stone.position.set(x,0,z);stone.rotation.y=.23*Math.cos(z*.79+.32)+(rnd()-.5)*.16;
+  shade(stone,0,.04,.61,.39);
+  loft(stone,[rounded(0,.014,0,1.02,.61,.17),rounded(0,.09,0,1.02,.61,.17),rounded(0,.13,0,.94,.54,.14)],[0xa78f6b,i%2?0xedd7aa:0xffebc1]);
+}
+function isLawn(x,z){
+  return Math.abs(x)<4.1&&Math.abs(z)<3.27&&Math.abs(x-pathX(z))>.61&&z>-2.53&&!(Math.abs(x)>3.1&&z<.36)&&!(Math.abs(x)>3.45&&z>2.3);
+}
+const lawnColors=[0x579d30,0x68ad2e,0x79b932,0x9ad145,0x4b942c,0x82bf33];
+const bladeData=[];
+for(let i=0;i<16000&&bladeData.length<1450;i++){
+  const x=(rnd()-.5)*8.2,z=(rnd()-.5)*6.55;
+  if(!isLawn(x,z))continue;
+  bladeData.push({x,z,h:.055+rnd()*.13,rot:rnd()*TAU,w:.018+rnd()*.026,growth:1,cut:false,color:lawnColors[Math.floor(rnd()*lawnColors.length)],cutColor:0x9ed34e});
+}
+let grassDirty=false,mowedCount=0,grassUpload=true;
+function writeBlade(){grassUpload=true}
+function cutGrassAt(point,radius=.8,all=false){
+  let changed=0;
+  for(const b of bladeData){
+    if(b.cut||(!all&&(b.x-point.x)**2+(b.z-point.z)**2>radius*radius))continue;
+    b.cut=true;mowedCount++;changed++;
+  }
+  if(changed){grassDirty=true;grassUpload=true;updateStatus()}
+  return changed;
+}
+function updateGrass(dt){
+  if(!grassDirty)return;
+  grassDirty=false;
+  for(const b of bladeData){
+    const target=b.cut?.13:1;
+    if(Math.abs(b.growth-target)<.002){b.growth=target;continue}
+    b.growth+=(target-b.growth)*(reduced?1:1-Math.exp(-dt*9));
+    grassDirty=true;
+  }
+  grassUpload=true;
+}
+function leafBlade(p,x,y,z,a,len,height,width,c){
+  const dx=cos(a),dz=sin(a),q=[x,y,z],tip=[x+dx*len,y+height,z+dz*len];
+  const l=[x+dx*len*.52-dz*width,y+height*.77,z+dz*len*.52+dx*width];
+  const r=[x+dx*len*.52+dz*width,y+height*.77,z+dz*len*.52-dx*width];
+  const ridge=[x+dx*len*.55,y+height*.88+.045,z+dz*len*.55];
+  face(p,[q,l,tip,ridge],c);face(p,[q,ridge,tip,r],tint(c,.83));
+}
+const weeds=[];
+function addWeed(x,z,surface=false){
+  const w=part();w.position.set(x,.017,z);w.rotation.y=rnd()*TAU;
+  for(let j=0;j<6;j++)leafBlade(w,0,0,0,j*TAU/6,.15+rnd()*.1,.17+rnd()*.16,.052,j%2?0x47762d:0x66872a);
+  rod(w,[0,0,0],[0,.29,0],.018,0x568329);
+  w.userData={alive:true,surface,popping:false,popT:0,baseY:.017,baseRotY:w.rotation.y,phase:rnd()*TAU};weeds.push(w);
+}
+for(let i=0;i<6;i++){
+  const z=-2.28+i*.95;addWeed(pathX(z)-.62,z,true);addWeed(pathX(z)+.62,z+.18,true);
+}
+[[-2.45,-1.7],[-1.14,-1.76],[.11,-1.94],[-2.73,-.48],[-.77,-.48],[.66,-.52],[-2.7,.7],[-1.24,.32],[.9,.25],[-2.4,2.52],[-.63,2.8],[.72,2.64]].forEach(a=>addWeed(...a));
+const surfaceTotal=weeds.filter(w=>w.userData.surface).length;
+const leaves=[],pilePosition=new V(-2.7,.11,2.33);
+while(leaves.length<34){
+  const x=(rnd()-.5)*7.5,z=(rnd()-.5)*6.05;
+  if(!isLawn(x,z))continue;
+  const p=part();p.position.set(x,.075+rnd()*.035,z);p.rotation.y=rnd()*TAU;
+  const c=[0xe78b29,0xf6c237,0xc45e32][leaves.length%3];
+  face(p,[[-.115,0,0],[0,.025,.064],[.115,0,0],[0,.038,0]],c,-1);
+  face(p,[[-.115,0,0],[0,.038,0],[.115,0,0],[0,.021,-.064]],tint(c,.8),-1);
+  p.userData={home:p.position.clone(),homeRot:p.rotation.clone(),collected:false,gathering:false,offset:new V((rnd()-.5)*.54,rnd()*.18,(rnd()-.5)*.5),spin:(rnd()-.5)*5};leaves.push(p);
+}
+const swayingCrowns=[];
+function foliage(x,z,size){
+  shade(garden,x,z,size*.98,size*.77);
+  const colors=[0x176d3a,0x2e9340,0x5aaa36,0x88c636];
+  for(let i=0;i<11;i++){
+    const a=i*2.4,t=.46+rnd()*.55;
+    leafBlade(garden,x,.035,z,a,size*(1.1-t*.46),size*t,size*.17,colors[i%4]);
+  }
+}
+function blossom(x,z,h,c){
+  rod(garden,[x,.02,z],[x,h,z],.021,0x398535,.014,5);
+  leafBlade(garden,x,h*.29,z,.4,.19,.15,.07,0x3c9739);
+  leafBlade(garden,x,h*.42,z,3.6,.14,.09,.06,0x57ac3c);
+  for(let j=0;j<6;j++){
+    const a=j*TAU/6,dx=cos(a),dz=sin(a);
+    face(garden,[[x,h,z],[x+.095*dx-.062*dz,h+.025,z+.095*dz+.062*dx],[x+.176*dx,h+.079,z+.176*dz],[x+.095*dx+.062*dz,h+.025,z+.095*dz-.062*dx]],c);
+  }
+  ball(garden,x,h+.055,z,.069,.052,.069,0xffb52d,6);
+}
+function palm(x,z,s,lean){
+  shade(garden,x,z,.82*s,.65*s);
+  let a=[x,.015,z];
+  for(let i=1;i<=12;i++){
+    const t=i/12,b=[x+lean*t*t,3.14*s*t,z-.15*s*sin(t*2)];
+    const radius=(.19-.095*t)*s;
+    rod(garden,a,b,radius*1.14,i%3===1?0xa66939:0xc89050,radius,8);
+    if(i%2===0){const edge=b.map((v,j)=>v+(a[j]-v)*.2);rod(garden,edge,b,radius*1.13,0x85512d,radius*1.13,8)}
+    a=b;
+  }
+  const crown=part();crown.position.set(...a);swayingCrowns.push(crown);
+  const greens=[0x65b82e,0x35933a,0x83bf38,0x238345,0xb4d83e,0x4aaf3e];
+  for(let j=0;j<13;j++){
+    const angle=j*2.4,L=(j<8?1.46+rnd()*.41:.68+rnd()*.5)*s,rise=(j<8?.55+rnd()*.34:1.02+rnd()*.34)*s;
+    const dx=cos(angle),dz=sin(angle),drop=j<8?.44*s:.08*s,c=greens[j%greens.length];
+    const at=(t,w=0,bend=0)=>[dx*L*t-dz*w,rise*sin(t*2.28)-drop*t*t-.35*s*t*t+bend,dz*L*t+dx*w];
+    let last=at(0);
+    for(let i=1;i<=9;i++){
+      const t=i/9,center=at(t),w=.37*s*Math.pow(sin(t*Math.PI*.96),.69);
+      for(const side of [-1,1]){
+        const edge=at(t+.035,side*w,-.16*s),back=at(t-.095,side*w*.86,-.13*s);
+        const q=side>0?c:tint(c,.83);
+        face(crown,[last,back,edge,center],q);
+        if(i>2&&i<9)face(crown,[back,at(t-.033,side*w*1.28,-.25*s),edge],q);
+      }
+      last=center;
+    }
+  }
+  for(let j=0;j<4;j++)ball(crown,.15*s*cos(j*1.6),-.06*s-.08*(j%2),.15*s*sin(j*1.6),.155*s,.19*s,.155*s,0x925623,7);
+}
+palm(-3.24,-1.29,1.07,-.27);
+palm(-3.71,.06,.69,.25);
+function fruitTree(x,z){
+  shade(garden,x,z,1.02,.86);
+  rod(garden,[x,0,z],[x-.09,1.81,z],.23,0x81502e,.124,9);
+  for(let i=0;i<4;i++)rod(garden,[x-.05,1.03,z],[x+.65*cos(i*1.6),1.9,z+.65*sin(i*1.6)],.106,0x945c34,.055,7);
+  const p=part();p.position.set(x,1.48,z);swayingCrowns.push(p);
+  const clusters=[[-.52,.59,.01,.83,0x3b913d],[.48,.64,.02,.86,0x529f31],[.07,.55,.49,.81,0x287f38],[0,1,-.44,.91,0x77b633],[-.43,1.16,.25,.68,0x82c13c],[.43,1.18,.32,.7,0x69b62f],[0,1.57,.01,.66,0x98cc3e]];
+  clusters.forEach(([a,b,d,r,c])=>ball(p,a,b,d,r,r*.9,r,c,9));
+  for(let i=0;i<15;i++){
+    const a=i*2.4,h=.31+(i%5)*.29,r=1.07-Math.abs(h-.82)*.35;
+    const u=r*cos(a),v=r*sin(a);
+    ball(p,u,h,v,.142,.152,.142,i%2?0xff8a23:0xffb326,7,1);
+    leafBlade(p,u,h+.13,v,a+.8,.12,.045,.043,0x336f2a);
+  }
+}
+fruitTree(3.23,-1.57);
+const fenceColor=0xfff1cf;
+function picket(x,z,side=false){
+  const p=part();p.position.set(x,0,z);if(side)p.rotation.y=Math.PI/2;
+  const h=.92+rnd()*.065;
+  loft(p,[rounded(0,.025,0,.287,.095,.018,1),rounded(0,h,0,.287,.095,.018,1),rounded(0,h+.158,0,.028,.09,.012,1)],fenceColor);
+}
+for(let i=0;i<20;i++){
+  const x=-3.91+i*.406;
+  if(Math.abs(x-pathX(-3))>.55)picket(x,-3.13);
+}
+for(const y of [.31,.74]){
+  box(garden,-1.49,y,-3.21,5.04,.12,.105,0xdac49b);
+  box(garden,3.16,y,-3.21,1.69,.12,.105,0xdac49b);
+}
+for(const side of [-1,1]){
+  for(let j=0;j<5;j++)picket(side*4.04,-2.76+j*.408,true);
+  for(const y of [.31,.74])box(garden,side*4.11,y,-2.01,.095,.12,2.25,0xdac49b);
+}
+const petals=[0xfff6d9,0xff6558,0xffb325,0xff7d88];
+for(let i=0;i<15;i++){
+  const x=-3.7+i*.52;
+  if(Math.abs(x-pathX(-2.5))<.74)continue;
+  foliage(x,-2.61,.44+rnd()*.24);
+  for(let j=0;j<2;j++)blossom(x+(j-.5)*.27,-2.4+rnd()*.15,.42+rnd()*.38,petals[(i+j)%4]);
+}
+[[-3.85,-.52,.75],[-3.5,.44,.66],[-3.85,1.02,.56],[3.96,-.56,.72],[3.65,.16,.64],[3.96,.78,.56],[-3.68,2.73,.65],[-3.22,3.04,.43],[3.78,2.53,.55],[3.45,3.02,.48]].forEach(([x,z,s],i)=>{
+  foliage(x,z,s);blossom(x+.1,z-.06,s*.92,petals[i%4]);blossom(x-.11,z+.16,s*.75,petals[(i+1)%4]);
+});
+const mower=part(),mowerWheels=[];
+const red=0xef4834,vermillion=0xff5c38,steel=0xb8c8c2,dark=0x253331,black=0x182422,cream=0xfff1ce;
+shade(mower,0,-.12,1.18,1.42,.021);
+loft(mower,[rounded(0,.19,.03,1.89,2.15,.47),rounded(0,.32,.03,1.99,2.23,.49),rounded(0,.49,.03,1.92,2.16,.48),rounded(0,.56,.03,1.76,2.01,.44)],[0x9f2b23,red,vermillion],0,1);
+loft(mower,[rounded(0,.16,.035,1.94,2.15,.44),rounded(0,.225,.035,1.97,2.2,.48)],dark);
+box(mower,0,.625,.12,1.25,.28,1.28,dark,.11);
+loft(mower,[rounded(0,.73,.08,1.37,1.42,.34),rounded(0,1.08,.08,1.28,1.35,.32),rounded(0,1.21,.08,1.07,1.17,.29)],[0xce3024,vermillion],0,1);
+box(mower,0,.73,.761,.87,.13,.055,cream,.02);
+for(let i=-3;i<=3;i++)box(mower,i*.114,.946,.764,.052,.17,.052,black,.012);
+rod(mower,[0,1.202,.04],[0,1.274,.04],.424,dark,.4,20);
+rod(mower,[0,1.273,.04],[0,1.298,.04],.225,steel,.225,16,1);
+rod(mower,[0,1.298,.04],[0,1.32,.04],.153,red,.153,16,1);
+for(let j=0;j<13;j++){
+  const a=j*TAU/13;
+  rod(mower,[cos(a)*.26,1.28,.04+sin(a)*.26],[cos(a)*.365,1.28,.04+sin(a)*.365],.022,0x677b73,.02,5);
+}
+box(mower,-.44,1.188,-.346,.22,.142,.25,black,.044);
+box(mower,0,.56,-1.225,1.23,.76,1.03,0x334944,.15);
+box(mower,0,.91,-1.22,1.27,.13,1.06,0x192e2b,.056);
+for(let i=-2;i<=2;i++)box(mower,i*.195,.567,-1.74,.055,.51,.057,0x4a6057,.014);
+for(const side of [-1,1]){
+  rod(mower,[side*.65,.39,-.63],[side*.71,1.36,-1.42],.054,steel,.054,8,1);
+  rod(mower,[side*.71,1.36,-1.42],[side*.65,2.17,-2.08],.052,steel,.052,8,1);
+  rod(mower,[side*.67,1.87,-1.84],[side*.65,2.2,-2.11],.075,black,.075,8);
+  ball(mower,side*.71,1.36,-1.42,.091,.091,.091,red,8);
+  for(const z of [-.67,.73]){
+    const w=part(mower),r=z<0?.389:.312;
+    w.position.set(side*.955,r,z);mowerWheels.push(w);
+    const axle=(a,b,r1,r2,c,n=16)=>rod(w,[side*a,0,0],[side*b,0,0],r1,c,r2,n);
+    axle(-.146,-.09,r*.91,r,black);axle(-.09,.105,r,r,0x202a28);axle(.105,.153,r,r*.84,black);
+    axle(.15,.17,r*.64,r*.64,cream);axle(.17,.182,r*.41,r*.41,steel);axle(.182,.2,r*.24,r*.24,red);
+    for(let j=0;j<12;j++){
+      const a=j*TAU/12;
+      rod(w,[-.085,r*cos(a),r*sin(a)],[.075,r*cos(a+.05),r*sin(a+.05)],.018,0x3d4743,.018,4);
+    }
+  }
+}
+rod(mower,[-.71,2.2,-2.11],[.71,2.2,-2.11],.092,black,.092,12);
+rod(mower,[-.56,2.27,-2.04],[.56,2.27,-2.04],.031,red,.031,8);
+rod(mower,[-.69,1.46,-1.5],[.69,1.46,-1.5],.04,dark);
+function parkMower(){mower.position.set(.08,.028,1.18);mower.rotation.set(0,1.43,0);mowerWheels.forEach(w=>w.rotation.x=0)}
+parkMower();
+const hoe=part(),rake=part(),tjapTool=part();
+function handle(p,h){
+  rod(p,[0,.08,0],[0,h,-.51],.051,0xdca65c,.044,9);
+  rod(p,[0,h*.79,-.4],[0,h,-.51],.063,0x16613e,.063,9);
+  rod(p,[0,.07,0],[0,.34,-.085],.061,steel,.061,9,1);
+}
+handle(hoe,1.84);handle(rake,1.83);handle(tjapTool,1.34);
+box(hoe,0,.047,.085,.68,.088,.34,steel,.025,1);
+box(rake,0,.103,0,1.18,.12,.12,red,.03,1);
+for(let i=-5;i<=5;i++)rod(rake,[i*.105,.098,0],[i*.105,-.087,.15],.023,steel,.016,6,1);
+box(tjapTool,0,.02,0,.47,.09,.1,dark);
+for(let i=-1;i<=1;i++)rod(tjapTool,[i*.17,0,0],[i*.17,-.43,.09],.037,steel,.01,6,1);
+hoe.visible=rake.visible=tjapTool.visible=false;
+
+function createPath(coords){
+  const points = coords.map(p => new V(p[0], 0, p[1]));
+  const segs = [];
+  let total = 0;
+  for(let i = 0; i < points.length - 1; i++){
+    const a = points[i];
+    const b = points[i + 1];
+    const len = a.distanceTo(b);
+    segs.push({ a, b, len, start: total });
+    total += len;
+  }
+  return { points, segs, total };
+}
+
+function samplePath(path, t, outPos, outTan){
+  const d = clamp(t, 0, 1) * path.total;
+  let seg = path.segs[path.segs.length - 1];
+  for(const s of path.segs){
+    if(d <= s.start + s.len){
+      seg = s;
+      break;
+    }
+  }
+  const f = seg.len ? clamp((d - seg.start) / seg.len, 0, 1) : 0;
+  outPos.lerpVectors(seg.a, seg.b, f);
+  outTan.subVectors(seg.b, seg.a).normalize();
+}
+
+const mowerPath=createPath([[-1.9,-1.43],[.55,-1.43],[.94,-1.16],[1.04,-.69],[.73,-.27],[-1.84,-.27],[-2.1,.04],[-2.04,.62],[-1.71,.95],[.75,.95],[1.03,1.29],[.94,1.9],[.56,2.18],[-1.95,2.18]]);
+const hoeCoords=[];
+for(let i=0;i<=14;i++){const z=-2.52+i*.39;hoeCoords.push([pathX(z)-.61,z])}
+for(let i=14;i>=0;i--){const z=-2.52+i*.39;hoeCoords.push([pathX(z)+.61,z])}
+const hoePath=createPath(hoeCoords);
+const rakePath=createPath([[-2.68,2.4],[1.75,2.4],[3.22,1.12],[-2.52,.72],[-2.57,-1.67],[1.71,-1.64],[.1,.6],[-2.7,2.33]]);
+const animPos=new V(),animTan=new V();
+function poseTool(group,pos,tan,y){
+  group.position.set(pos.x,y,pos.z);
+  const angle=Math.atan2(tan.x,tan.z),old=group.rotation.y;
+  const delta=Math.atan2(sin(angle-old),cos(angle-old));
+  group.rotation.set(0,group===mower&&activeAnim&&activeAnim.t>.015?old+delta*.23:angle,0);
+}
+
+function flatDistanceSq(a, b){
+  const dx = a.x - b.x;
+  const dz = a.z - b.z;
+  return dx * dx + dz * dz;
+}
+
+const particlePool=[];
+for(let i=0;i<72;i++){
+  const mesh=part();mesh.visible=false;
+  face(mesh,[[-.04,0,0],[.04,0,0],[0,.073,.01]],0xffffff);
+  face(mesh,[[0,0,-.04],[0,0,.04],[.01,.073,0]],0xffffff);
+  particlePool.push({mesh,velocity:new V(),life:0,maxLife:1});
+}
+let particleCursor = 0;
+
+function spawnParticles(position, color, count = 7){
+  if(reduced) return;
+  for(let i = 0; i < count; i++){
+    const p = particlePool[particleCursor++ % particlePool.length];
+    p.mesh.visible = true;
+    p.mesh.position.copy(position);
+    p.mesh.position.x += (Math.random() - 0.5) * 0.18;
+    p.mesh.position.z += (Math.random() - 0.5) * 0.18;
+    p.mesh.faces.forEach(f=>f.c=color);
+    if(p.mesh.mesh){p.mesh.mesh.children.forEach(m=>{if(m.material)m.material.color.setHex(color)})}
+    p.mesh.scale.setScalar(0.65 + Math.random() * 0.9);
+    p.velocity.set(
+      (Math.random() - 0.5) * 1.7,
+      1.1 + Math.random() * 1.8,
+      (Math.random() - 0.5) * 1.7
+    );
+    p.maxLife = 0.55 + Math.random() * 0.55;
+    p.life = p.maxLife;
+  }
+}
+
+function updateParticles(dt){
+  for(const p of particlePool){
+    if(p.life <= 0) continue;
+    p.life -= dt;
+    if(p.life <= 0){
+      p.mesh.visible = false;
+      continue;
+    }
+    p.velocity.y -= 4.8 * dt;
+    p.mesh.position.addScaledVector(p.velocity, dt);
+    p.mesh.rotation.x += dt * 7;
+    p.mesh.rotation.z += dt * 5;
+    const s = Math.max(0.05, p.life / p.maxLife);
+    p.mesh.scale.multiplyScalar(0.985 + s * 0.015);
+  }
+}
+
+let currentTool = null;
+let statusMode = 'grass';
+let activeAnim = null;
+let hoedCount = 0;
+let tjapCount = 0;
+let rakedCount = 0;
+let lastStatus = '';
+let toastTimer;
+let rotateTimer;
+let elapsed = 0;
+
+const toolButtons=[...document.querySelectorAll('.service[data-tool]')];
+function percent(value,total){return total?Math.min(value===total?100:99,Math.round(value/total*100)):100}
+function updateStatus(){
+  const progress={maaien:percent(mowedCount,bladeData.length),schoffelen:percent(hoedCount,surfaceTotal),tjappen:percent(tjapCount,weeds.length),harken:percent(rakedCount,leaves.length)};
+  const labels={maaien:'Gras gemaaid',schoffelen:'Terrein schoon',tjappen:'Onkruid verwijderd',harken:'Bladeren bijeen'};
+  const text=currentTool?`${labels[currentTool]} · ${progress[currentTool]}%${progress[currentTool]===100?' ✓':''}`:'';
+  if(text!==lastStatus){statusEl.textContent=text;lastStatus=text}
+  toolButtons.forEach(b=>b.classList.toggle('done',progress[b.dataset.tool]===100));
+}
+
+function toast(message){
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+}
+
+function setActiveButton(type){
+  toolButtons.forEach(button => {
+    const active = button.dataset.tool === type;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function setToolVisibility(type){
+  mower.visible = type === null || type === 'maaien';
+  hoe.visible = type === 'schoffelen';
+  rake.visible = type === 'harken';
+  tjapTool.visible = type === 'tjappen';
+}
+
+function pauseRotation(){clearTimeout(rotateTimer);auto=false;if(controls)controls.autoRotate=false}
+function scheduleRotation(){
+  clearTimeout(rotateTimer);if(reduced)return;
+  rotateTimer=setTimeout(()=>{if(!activeAnim){auto=true;if(controls)controls.autoRotate=true}},3500);
+}
+
+function removeWeed(weed, cause = 'tjappen'){
+  if(!weed.userData.alive) return;
+  weed.userData.alive = false;
+  weed.userData.popT = 0;
+  weed.userData.popping = !reduced;
+  if(reduced) weed.visible = false;
+
+  if(weed.userData.surface) hoedCount++;
+  tjapCount++;
+
+  const position = weed.position.clone();
+  position.y += 0.18;
+  spawnParticles(position, cause === 'tjappen' ? 0x6b4226 : 0x87933d, cause === 'tjappen' ? 10 : 6);
+  updateStatus();
+}
+
+function collectLeaf(leaf){
+  const data = leaf.userData;
+  if(data.collected || data.gathering) return;
+  rakedCount++;
+  const target = pilePosition.clone().add(data.offset);
+  if(reduced){
+    leaf.position.copy(target);
+    data.collected = true;
+  }else{
+    data.gathering = true;
+  }
+  updateStatus();
+}
+
+function updateWeeds(dt){
+  for(const weed of weeds){
+    const data = weed.userData;
+    if(data.popping){
+      data.popT += dt * 3.1;
+      const p = Math.min(1, data.popT);
+      weed.scale.setScalar(Math.max(0.001, 1 - p));
+      weed.position.y = data.baseY + Math.sin(p * Math.PI) * 0.34;
+      weed.rotation.y += dt * 9;
+      if(p >= 1){
+        weed.visible = false;
+        data.popping = false;
+      }
+    }else if(data.alive && !reduced){
+      weed.rotation.z = Math.sin(elapsed * 1.5 + data.phase) * 0.025;
+    }
+  }
+}
+
+const leafTarget = new V();
+function updateLeaves(dt){
+  for(const leaf of leaves){
+    const data = leaf.userData;
+    if(!data.gathering) continue;
+    leafTarget.copy(pilePosition).add(data.offset);
+    const alpha = 1 - Math.exp(-dt * 5.5);
+    leaf.position.lerp(leafTarget, alpha);
+    leaf.rotation.y += data.spin * dt;
+    if(leaf.position.distanceToSquared(leafTarget) < 0.0015){
+      leaf.position.copy(leafTarget);
+      data.gathering = false;
+      data.collected = true;
+    }
+  }
+}
+
+function completeTool(type){
+  activeAnim = null;
+
+  if(type === 'maaien'){
+    cutGrassAt(null, 0, true);
+    samplePath(mowerPath, 1, animPos, animTan);
+    poseTool(mower, animPos, animTan, 0.03);
+    toast('Het gazon is gemaaid.');
+  }else if(type === 'schoffelen'){
+    weeds.forEach(w => {
+      if(w.userData.alive && w.userData.surface) removeWeed(w, 'schoffelen');
+    });
+    samplePath(hoePath, 1, animPos, animTan);
+    poseTool(hoe, animPos, animTan, 0.08);
+    toast('De paden en randen zijn weer schoon.');
+  }else if(type === 'tjappen'){
+    weeds.forEach(w => {
+      if(w.userData.alive) removeWeed(w, 'tjappen');
+    });
+    tjapTool.visible = false;
+    toast('Het onkruid is verwijderd.');
+  }else if(type === 'harken'){
+    leaves.forEach(collectLeaf);
+    samplePath(rakePath, 1, animPos, animTan);
+    poseTool(rake, animPos, animTan, 0.12);
+    toast('Alle bladeren liggen netjes op één hoop.');
+  }
+
+  updateStatus();
+  scheduleRotation();
+}
+
+function startTool(type){
+  if(type === 'reset'){
+    resetGarden();
+    return;
+  }
+
+  activeAnim = null;
+  currentTool = type;
+  statusMode = type;
+  setActiveButton(type);
+  setToolVisibility(type);
+  pauseRotation();
+  updateStatus();
+
+  if(type === 'maaien' && mowedCount === bladeData.length){
+    toast('Het gazon is al helemaal gemaaid.');
+    scheduleRotation();
+    return;
+  }
+  if(type === 'schoffelen' && hoedCount === surfaceTotal){
+    if(hoe.position.y<0){samplePath(hoePath,1,animPos,animTan);poseTool(hoe,animPos,animTan,.08)}
+    toast('Het terrein en de randen zijn al schoongemaakt.');
+    scheduleRotation();
+    return;
+  }
+  if(type === 'tjappen' && tjapCount === weeds.length){
+    tjapTool.visible = false;
+    toast('Al het onkruid is al verwijderd.');
+    scheduleRotation();
+    return;
+  }
+  if(type === 'harken' && rakedCount === leaves.length){
+    toast('Alle bladeren liggen al netjes op de hoop.');
+    scheduleRotation();
+    return;
+  }
+
+  if(reduced){
+    completeTool(type);
+    return;
+  }
+
+  if(type === 'maaien'){
+    activeAnim = { type, t: 0, duration: 5.4 };
+  }else if(type === 'schoffelen'){
+    activeAnim = { type, t: 0, duration: 4.6 };
+  }else if(type === 'harken'){
+    activeAnim = { type, t: 0, duration: 5.0 };
+  }else if(type === 'tjappen'){
+    const targets = weeds.filter(w => w.userData.alive);
+    activeAnim = {
+      type,
+      t: 0,
+      duration: Math.max(1.8, targets.length * 0.18),
+      targets,
+      next: 0
+    };
+    if(targets.length){
+      tjapTool.position.set(
+        targets[0].position.x,
+        targets[0].position.y + 0.5,
+        targets[0].position.z
+      );
+    }
+  }
+}
+
+function updateActiveAnimation(dt){
+  if(!activeAnim) return;
+  const a = activeAnim;
+  a.t = Math.min(1, a.t + dt / a.duration);
+  const t = a.t;
+
+  if(a.type === 'maaien'){
+    samplePath(mowerPath, t, animPos, animTan);
+    poseTool(mower, animPos, animTan, 0.03);
+    mowerWheels.forEach(w => { w.rotation.x -= dt * 11; });
+    cutGrassAt(mower.position, 1.06);
+    if(Math.random() < dt * 9){
+      const p = mower.position.clone();
+      p.y = 0.18;
+      p.x += (Math.random() - 0.5) * 0.55;
+      spawnParticles(p, 0x76a743, 1);
+    }
+  }else if(a.type === 'schoffelen'){
+    samplePath(hoePath, t, animPos, animTan);
+    poseTool(hoe, animPos, animTan, 0.08);
+    hoe.rotateZ(Math.sin(elapsed * 18) * 0.12);
+    weeds.forEach(w => {
+      if(w.userData.alive && w.userData.surface && flatDistanceSq(w.position, hoe.position) < 0.72){
+        removeWeed(w, 'schoffelen');
+      }
+    });
+  }else if(a.type === 'harken'){
+    samplePath(rakePath, t, animPos, animTan);
+    poseTool(rake, animPos, animTan, 0.12);
+    rake.rotateZ(Math.sin(elapsed * 13) * 0.08);
+    leaves.forEach(leaf => {
+      if(flatDistanceSq(leaf.position, rake.position) < 0.82) collectLeaf(leaf);
+    });
+  }else if(a.type === 'tjappen'){
+    while(
+      a.next < a.targets.length &&
+      t >= (a.next + 1) / a.targets.length
+    ){
+      const weed = a.targets[a.next];
+      if(weed.userData.alive){
+        tjapTool.visible = true;
+        tjapTool.position.set(
+          weed.position.x,
+          weed.position.y + 0.5,
+          weed.position.z
+        );
+        tjapTool.rotation.set(0.15, elapsed * 3, Math.sin(elapsed * 22) * 0.3);
+        removeWeed(weed, 'tjappen');
+      }
+      a.next++;
+    }
+  }
+
+  if(t >= 1) completeTool(a.type);
+}
+
+function resetGarden(){
+  activeAnim = null;
+  currentTool = null;
+  statusMode = 'grass';
+  mowedCount = 0;
+  hoedCount = 0;
+  tjapCount = 0;
+  rakedCount = 0;
+
+  bladeData.forEach(b=>{b.cut=false;b.growth=1});
+  grassUpload=true;grassDirty=false;
+
+  weeds.forEach(w => {
+    const data = w.userData;
+    data.alive = true;
+    data.popping = false;
+    data.popT = 0;
+    w.visible = true;
+    w.scale.setScalar(1);
+    w.position.y = data.baseY;
+    w.rotation.set(0, data.baseRotY, 0);
+  });
+
+  leaves.forEach(leaf => {
+    const data = leaf.userData;
+    data.collected = false;
+    data.gathering = false;
+    leaf.visible = true;
+    leaf.position.copy(data.home);
+    leaf.rotation.copy(data.homeRot);
+  });
+
+  particlePool.forEach(p => {
+    p.life = 0;
+    p.mesh.visible = false;
+  });
+
+  parkMower();
+  hoe.position.set(0, -5, 0);
+  hoe.rotation.set(0, 0, 0);
+  rake.position.set(0, -5, 0);
+  rake.rotation.set(0, 0, 0);
+  tjapTool.position.set(0, -5, 0);
+  tjapTool.rotation.set(0, 0, 0);
+
+  setToolVisibility(null);
+  setActiveButton(null);
+  clearTimeout(rotateTimer);
+  az=initialAz;el=initialEl;zoom=1;auto=!reduced;
+  if(controls){
+    controls.autoRotate=false;controls.enableDamping=false;controls.update();
+    camera.position.set(20*sin(az)*cos(el),20*sin(el),20*cos(az)*cos(el));
+    camera.zoom=1;controls.target.set(0,0,0);controls.update();controls.enableDamping=true;controls.autoRotate=auto;
+  }
+  updateStatus();
+  toast('De tuin is teruggezet.');
+}
+
+document.getElementById('sceneBtns').addEventListener('click', event => {
+  const button = event.target.closest('button[data-tool]');
+  if(!button) return;
+  startTool(button.dataset.tool);
+});
+
+let pointerDown=null;
+function project(x,y,z){
+  const u=x*cos(az)-z*sin(az),d=x*sin(az)+z*cos(az);
+  return [viewW/2+unit*u,viewH/2-unit*(y*cos(el)-d*sin(el)-mid),d*cos(el)+y*sin(el)];
+}
+function handleGardenClick(event){
+  const rect=viewport.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
+  const u=(x-viewW/2)/unit,d=((y-viewH/2)/unit-mid)/sin(el);
+  const point=new V(u*cos(az)+d*sin(az),0,-u*sin(az)+d*cos(az));
+  const groundHit=Math.abs(point.x)<4.38&&Math.abs(point.z)<3.55&&Math.abs(point.z)<limitZ(point.x)?{point}:null;
+  let nearest=null,best=Math.max(12,unit*.28);
+  for(const w of weeds){
+    if(!w.userData.alive)continue;
+    const q=project(w.position.x,.15,w.position.z),dist=Math.hypot(q[0]-x,q[1]-y);
+    if(dist<best){nearest=w;best=dist}
+  }
+  const weedHit=nearest?{object:{userData:{weedRoot:nearest}}}:null;
+  if(!groundHit&&!weedHit)return;
+
+  if(!currentTool){
+    toast('Kies een van de vier diensten om de tuin te verzorgen.');
+    return;
+  }
+
+  statusMode = currentTool;
+
+  if(currentTool === 'tjappen'){
+    if(weedHit){
+      const weed = weedHit.object.userData.weedRoot;
+      tjapTool.visible = true;
+      tjapTool.position.set(
+        weed.position.x,
+        weed.position.y + 0.5,
+        weed.position.z
+      );
+      tjapTool.rotation.set(0.15, elapsed * 3, Math.sin(elapsed * 22) * 0.3);
+      removeWeed(weed, 'tjappen');
+      setTimeout(() => {
+        if(!activeAnim && currentTool === 'tjappen') tjapTool.visible = false;
+      }, 420);
+    }else{
+      toast('Klik op een onkruidpol om het onkruid te verwijderen.');
+    }
+  }else if(currentTool === 'maaien' && groundHit){
+    const changed = cutGrassAt(groundHit.point, 0.72);
+    if(changed){
+      const p = groundHit.point.clone();
+      p.y = 0.16;
+      spawnParticles(p, 0x76a743, Math.min(10, changed));
+    }else{
+      toast('Dit stuk gras is al gemaaid.');
+    }
+  }else if(currentTool === 'schoffelen' && groundHit){
+    let changed = 0;
+    weeds.forEach(w => {
+      if(
+        w.userData.alive &&
+        w.userData.surface &&
+        flatDistanceSq(w.position, groundHit.point) < 0.9
+      ){
+        removeWeed(w, 'schoffelen');
+        changed++;
+      }
+    });
+    if(!changed) toast('Hier is geen onkruid langs de rand om te verwijderen.');
+  }else if(currentTool === 'harken' && groundHit){
+    let changed = 0;
+    leaves.forEach(leaf => {
+      const data = leaf.userData;
+      if(
+        !data.collected &&
+        !data.gathering &&
+        flatDistanceSq(leaf.position, groundHit.point) < 1
+      ){
+        collectLeaf(leaf);
+        changed++;
+      }
+    });
+    if(!changed) toast('Hier liggen geen losse bladeren meer.');
+  }
+
+  updateStatus();
+}
+
+const framePoints=[];
+for(const y of [-.89,0])framePoints.push(...soilRing(y,8.85,7.2,.88));
+for(const p of swayingCrowns){
+  for(const f of p.faces)for(const v of f.points)framePoints.push([v[0]+p.position.x,v[1]+p.position.y,v[2]+p.position.z]);
+}
+for(const x of [-4.1,4.1])for(const z of [-3.2,-1])framePoints.push([x,1.12,z]);
+function framing(){
+  const ca=cos(az),sa=sin(az),ce=cos(el),se=sin(el);
+  let top=-100,bottom=100,half=0;
+  for(const [x,y,z] of framePoints){
+    const u=x*ca-z*sa,v=y*ce-(x*sa+z*ca)*se;
+    half=Math.max(half,Math.abs(u));top=Math.max(top,v);bottom=Math.min(bottom,v);
+  }
+  mid=(top+bottom)/2;
+  const fit=Math.min(viewW*.928/(half*2),viewH*.911/(top-bottom));
+  unit=fit*zoom;
+  if(camera){
+    const dx=viewW/(2*fit),dy=viewH/(2*fit);
+    camera.left=-dx;camera.right=dx;camera.top=dy+mid;camera.bottom=-dy+mid;camera.updateProjectionMatrix();
+  }
+}
+let dpr=1;
+function resize(){
+  viewW=viewport.clientWidth;viewH=viewport.clientHeight;
+  if(!viewW||!viewH)return;
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  fallback.width=Math.round(viewW*dpr);fallback.height=Math.round(viewH*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(renderer){renderer.setPixelRatio(dpr);renderer.setSize(viewW,viewH,false)}
+  framing();
+}
+if('ResizeObserver'in window)new ResizeObserver(resize).observe(viewport);
+window.addEventListener('resize',resize);
+function localTransform(p){
+  const ax=cos(p.rotation.x),bx=sin(p.rotation.x),ay=cos(p.rotation.y),by=sin(p.rotation.y),az0=cos(p.rotation.z),bz=sin(p.rotation.z);
+  return v=>{
+    let x=v[0]*p.scale.x,y=v[1]*p.scale.y,z=v[2]*p.scale.z;
+    [x,y]=[x*az0-y*bz,x*bz+y*az0];[x,z]=[x*ay+z*by,-x*by+z*ay];[y,z]=[y*ax-z*bx,y*bx+z*ax];
+    return [x+p.position.x,y+p.position.y,z+p.position.z];
+  };
+}
+const cssColors=new Map();
+function cssColor(c){if(!cssColors.has(c))cssColors.set(c,'#'+c.toString(16).padStart(6,'0'));return cssColors.get(c)}
+function drawFallback(){
+  ctx.clearRect(0,0,viewW,viewH);
+  const list=[],ca=cos(az),sa=sin(az),se=sin(el),ce=cos(el);
+  const worldProject=v=>{const [x,y,z]=v,d=x*sa+z*ca;return [viewW/2+unit*(x*ca-z*sa),viewH/2-unit*(y*ce-d*se-mid),d*ce+y*se]};
+  function collect(p,parent=null){
+    if(!p.visible)return;
+    const local=localTransform(p),transform=parent?v=>parent(local(v)):local;
+    for(const f of p.faces){
+      const world=f.points.map(transform),q=world.map(worldProject),a=world[0],b=world[1],c=world[2];
+      const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+      const l=Math.hypot(nx,ny,nz)||1;
+      if(nx*sa*ce+ny*se+nz*ca*ce<0){nx=-nx;ny=-ny;nz=-nz}
+      const light=.73+.12*ny/l+.24*Math.max(0,(-nx*.47+ny*.79+nz*.4)/l);
+      const depth=q.reduce((s,v)=>s+v[2],0)/q.length;
+      list.push({q,c:f.finish===2?'rgba(20,65,26,.26)':cssColor(tint(f.c,light)),d:depth+f.layer*30,shadow:f.finish===2});
+    }
+    p.children.forEach(c=>collect(c,transform));
+  }
+  parts.forEach(p=>collect(p));
+  for(const b of bladeData){
+    const q=worldProject([b.x,.009,b.z]),w=b.w*unit,h=b.h*b.growth*unit;
+    list.push({d:q[2]-60,c:cssColor(b.cut?b.cutColor:b.color),q:[[q[0]-w,q[1]],[q[0]+w,q[1]],[q[0]+w*cos(b.rot),q[1]-h]]});
+  }
+  list.sort((a,b)=>a.d-b.d);
+  ctx.lineJoin='round';ctx.lineWidth=.52;
+  for(const f of list){
+    const q=f.q;ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);
+    for(let i=1;i<q.length;i++)ctx.lineTo(q[i][0],q[i][1]);
+    ctx.closePath();ctx.fillStyle=f.c;ctx.fill();
+    if(!f.shadow&&q.length>3){ctx.strokeStyle=f.c;ctx.stroke()}
+  }
+}
+function makeWebPart(p,parent){
+  const obj=new THREE.Group();p.mesh=obj;parent.add(obj);
+  for(const finish of [0,1,2]){
+    const vertices=[],colors=[];
+    for(const f of p.faces){
+      if(f.finish!==finish)continue;
+      const color=new THREE.Color(f.c);
+      for(let i=1;i<f.points.length-1;i++)for(const v of [f.points[0],f.points[i],f.points[i+1]]){
+        vertices.push(...v);colors.push(color.r,color.g,color.b);
+      }
+    }
+    if(!vertices.length)continue;
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
+    const mat=finish===2?new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.25,side:THREE.DoubleSide,depthWrite:false}):new THREE.MeshStandardMaterial({vertexColors:true,roughness:finish===1?.32:.88,metalness:finish===1?.12:0,side:THREE.DoubleSide,flatShading:true});
+    const m=new THREE.Mesh(geo,mat);m.castShadow=finish!==2;m.receiveShadow=finish!==2;obj.add(m);
+  }
+  p.children.forEach(c=>makeWebPart(c,obj));
+}
+function syncPart(p){
+  const o=p.mesh;o.visible=p.visible;if(!o.visible)return;
+  o.position.copy(p.position);o.rotation.set(p.rotation.x,p.rotation.y,p.rotation.z);o.scale.copy(p.scale);
+  p.children.forEach(syncPart);
+}
+function uploadGrass(){
+  if(!grassMesh||!grassUpload)return;
+  const d=new THREE.Object3D(),color=new THREE.Color();
+  bladeData.forEach((b,i)=>{
+    d.position.set(b.x,.006,b.z);d.rotation.y=b.rot;d.scale.set(b.w,b.h*b.growth,b.w);d.updateMatrix();
+    grassMesh.setMatrixAt(i,d.matrix);grassMesh.setColorAt(i,color.setHex(b.cut?b.cutColor:b.color));
+  });
+  grassMesh.instanceMatrix.needsUpdate=true;grassMesh.instanceColor.needsUpdate=true;grassUpload=false;
+}
+function drawWeb(){
+  parts.forEach(syncPart);uploadGrass();renderer.render(scene,camera);
+}
+function showFallback(){
+  onWeb=false;wrap.classList.remove('ready');
+  if(controls)controls.enabled=false;
+  framing();drawFallback();
+}
+function resumeWeb(){
+  if(!webReady||renderer.getContext().isContextLost())return;
+  try{
+    camera.position.set(20*sin(az)*cos(el),20*sin(el),20*cos(az)*cos(el));camera.zoom=zoom;
+    controls.autoRotate=auto;controls.enabled=true;controls.update();
+    grassUpload=true;resize();drawWeb();onWeb=true;wrap.classList.add('ready');
+  }catch(e){showFallback()}
+}
+async function initWeb(){
+  try{
+    const [three,orbit]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js')]);
+    THREE=three;
+    const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})||canvas.getContext('webgl',{alpha:true,antialias:true});
+    if(!context)return;
+    renderer=new THREE.WebGLRenderer({canvas,context,alpha:true,antialias:true});
+    renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    scene=new THREE.Scene();camera=new THREE.OrthographicCamera(-6,6,5,-5,.1,80);
+    camera.position.set(20*sin(az)*cos(el),20*sin(el),20*cos(az)*cos(el));camera.lookAt(0,0,0);
+    controls=new orbit.OrbitControls(camera,canvas);controls.enablePan=false;controls.enableDamping=true;controls.dampingFactor=.065;
+    controls.minZoom=.8;controls.maxZoom=1.48;controls.minPolarAngle=.37;controls.maxPolarAngle=1.28;
+    controls.autoRotateSpeed=.55;controls.autoRotate=auto;controls.addEventListener('start',pauseRotation);controls.addEventListener('end',scheduleRotation);
+    scene.add(new THREE.HemisphereLight(0xfff8e5,0x95bfa1,1.72));
+    const sun=new THREE.DirectionalLight(0xffedcb,2.45);sun.position.set(-5.8,9.6,5.3);sun.castShadow=true;
+    sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:.3,far:27});
+    sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00038;sun.shadow.normalBias=.016;scene.add(sun);
+    const rim=new THREE.DirectionalLight(0xd4eeff,1.17);rim.position.set(4,4,-5);scene.add(rim);
+    parts.forEach(p=>makeWebPart(p,scene));
+    const bladeGeo=new THREE.BufferGeometry();
+    bladeGeo.setAttribute('position',new THREE.Float32BufferAttribute([-1,0,0,1,0,0,.53,1,.15,0,0,-1,0,0,1,.3,.76,.5],3));bladeGeo.computeVertexNormals();
+    grassMesh=new THREE.InstancedMesh(bladeGeo,new THREE.MeshStandardMaterial({roughness:1,side:THREE.DoubleSide}),bladeData.length);
+    grassMesh.frustumCulled=false;grassMesh.receiveShadow=true;grassMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(grassMesh);
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();showFallback()});
+    canvas.addEventListener('webglcontextrestored',()=>requestAnimationFrame(resumeWeb));
+    webReady=true;resumeWeb();
+  }catch(e){showFallback()}
+}
+let drag=null;
+viewport.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  pointerDown={x:e.clientX,y:e.clientY,time:performance.now(),id:e.pointerId};
+  if(!onWeb){pauseRotation();drag={x:e.clientX,y:e.clientY,az,el,id:e.pointerId};fallback.setPointerCapture(e.pointerId)}
+});
+viewport.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId||onWeb)return;
+  az=drag.az-(e.clientX-drag.x)*.009;el=clamp(drag.el+(e.clientY-drag.y)*.007,.29,1.2);
+});
+viewport.addEventListener('pointerup',e=>{
+  if(drag){drag=null;scheduleRotation()}
+  if(!pointerDown||e.pointerId!==pointerDown.id)return;
+  const d=pointerDown;pointerDown=null;
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7&&performance.now()-d.time<650)handleGardenClick(e);
+});
+viewport.addEventListener('pointercancel',()=>{drag=null;pointerDown=null;scheduleRotation()});
+fallback.addEventListener('wheel',e=>{
+  if(onWeb)return;e.preventDefault();pauseRotation();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.8,1.48);scheduleRotation();
+},{passive:false});
+let lastTime=performance.now();
+function animate(now){
+  const dt=Math.min(.05,Math.max(0,(now-lastTime)*.001));lastTime=now;elapsed+=dt;
+  updateActiveAnimation(dt);updateGrass(dt);updateWeeds(dt);updateLeaves(dt);updateParticles(dt);
+  if(!reduced)swayingCrowns.forEach((p,i)=>p.rotation.z=sin(elapsed*.72+i*1.7)*.025);
+  if(onWeb){
+    controls.update();az=controls.getAzimuthalAngle();el=Math.PI/2-controls.getPolarAngle();zoom=camera.zoom;
+  }else if(auto&&!drag)az-=dt*TAU/60*.55;
+  framing();
+  if(onWeb){try{drawWeb()}catch(e){showFallback()}}else drawFallback();
+  requestAnimationFrame(animate);
+}
+setToolVisibility(null);setActiveButton(null);updateStatus();resize();drawFallback();initWeb();requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
